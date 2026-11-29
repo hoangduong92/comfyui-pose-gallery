@@ -1,5 +1,5 @@
-# Qwen Image 2.1 示例已替换
+# Qwen Image 2.1 Example Replaced
 
-旧示例已直接替换为[两阶段换脸换装与姿态编辑工作流](01_QwenImage2.1_换脸换装与姿态编辑_两阶段.json)。
+The old example has been replaced directly with the [two-stage face and outfit swap and pose edit workflow](01_QwenImage2.1_换脸换装与姿态编辑_两阶段.json).
 
-请阅读[新的依赖、输入分工和实测说明](qwen21_gallery_workflows.md)。
+Please read the [new dependencies, input roles and test notes](qwen21_gallery_workflows.md).

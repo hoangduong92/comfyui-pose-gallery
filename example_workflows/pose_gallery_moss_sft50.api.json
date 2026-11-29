@@ -5,7 +5,7 @@
       "pose_id": "full_sexy_P031_front"
     },
     "_meta": {
-      "title": "Pose Gallery 姿势图库 - 浏览并选择人体姿势原图"
+      "title": "Pose Gallery - Browse and select original human pose image"
     }
   },
   "2": {
@@ -19,7 +19,7 @@
       "resolution": 512
     },
     "_meta": {
-      "title": "Depth Anything V2 - Relative - 将姿势原图估计为近白远黑深度图"
+      "title": "Depth Anything V2 - Relative - Estimate pose image as a depth map (near = white, far = black)"
     }
   },
   "3": {
@@ -35,7 +35,7 @@
       "crop": "disabled"
     },
     "_meta": {
-      "title": "Upscale Image - 深度图等比放大至1056乘1408"
+      "title": "Upscale Image - Proportionally upscale depth map to 1056×1408"
     }
   },
   "4": {
@@ -48,7 +48,7 @@
       "filename_prefix": "images/moss/pose/depth/pose_depth"
     },
     "_meta": {
-      "title": "Save Image - 保存深度图及工作流"
+      "title": "Save Image - Save depth map and workflow"
     }
   },
   "5": {
@@ -58,7 +58,7 @@
       "weight_dtype": "default"
     },
     "_meta": {
-      "title": "Load Diffusion Model - 加载MOSS常规SFT模型"
+      "title": "Load Diffusion Model - Load MOSS standard SFT model"
     }
   },
   "6": {
@@ -72,7 +72,7 @@
       "strength_model": 1.0
     },
     "_meta": {
-      "title": "Load LoRA - 加载MOSS深度控制适配器"
+      "title": "Load LoRA - Load MOSS depth control adapter"
     }
   },
   "7": {
@@ -83,7 +83,7 @@
       "device": "default"
     },
     "_meta": {
-      "title": "Load CLIP - 加载Qwen文本编码器"
+      "title": "Load CLIP - Load Qwen text encoder"
     }
   },
   "8": {
@@ -92,7 +92,7 @@
       "vae_name": "moss/flux2-vae.safetensors"
     },
     "_meta": {
-      "title": "Load VAE - 加载FLUX2图像编解码器"
+      "title": "Load VAE - Load FLUX2 image encoder/decoder"
     }
   },
   "9": {
@@ -105,7 +105,7 @@
       ]
     },
     "_meta": {
-      "title": "CLIP Text Encode (Prompt) - 描述人物服装和环境"
+      "title": "CLIP Text Encode (Prompt) - Describe person, costume and environment"
     }
   },
   "10": {
@@ -118,7 +118,7 @@
       ]
     },
     "_meta": {
-      "title": "CLIP Text Encode (Prompt) - 抑制畸形及素体质感"
+      "title": "CLIP Text Encode (Prompt) - Suppress malformations and bare-body texture"
     }
   },
   "11": {
@@ -145,7 +145,7 @@
       ]
     },
     "_meta": {
-      "title": "MOSS-Image Color/Depth Control - 用前半程深度控制约束人体姿态"
+      "title": "MOSS-Image Color/Depth Control - Constrain human pose with depth control in the first half of the steps"
     }
   },
   "12": {
@@ -159,7 +159,7 @@
       "sampling": "flow"
     },
     "_meta": {
-      "title": "ModelSamplingAuraFlow - 设置MOSS时间步偏移5"
+      "title": "ModelSamplingAuraFlow - Set MOSS timestep shift to 5"
     }
   },
   "13": {
@@ -175,7 +175,7 @@
       "end_percent": 1.0
     },
     "_meta": {
-      "title": "SkipLayerGuidanceDiTSimple - 负向分支跳过第22层"
+      "title": "SkipLayerGuidanceDiTSimple - Skip layer 22 in the negative branch"
     }
   },
   "14": {
@@ -186,7 +186,7 @@
       "batch_size": 1
     },
     "_meta": {
-      "title": "Empty Flux 2 Latent - 创建与深度图一致的潜空间"
+      "title": "Empty Flux 2 Latent - Create latent matching the depth map"
     }
   },
   "15": {
@@ -216,7 +216,7 @@
       "denoise": 1.0
     },
     "_meta": {
-      "title": "KSampler - MOSS SFT常规50步深度引导生图"
+      "title": "KSampler - MOSS SFT standard 50-step depth-guided generation"
     }
   },
   "16": {
@@ -232,7 +232,7 @@
       ]
     },
     "_meta": {
-      "title": "VAE Decode - 解码生成图像"
+      "title": "VAE Decode - Decode generated image"
     }
   },
   "17": {
@@ -245,7 +245,7 @@
       "filename_prefix": "images/moss/pose/result/moss_sft50_pose"
     },
     "_meta": {
-      "title": "Save Image - 保存最终人物图及完整工作流"
+      "title": "Save Image - Save final person image and full workflow"
     }
   }
 }

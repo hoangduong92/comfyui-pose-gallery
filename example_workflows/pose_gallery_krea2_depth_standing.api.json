@@ -5,7 +5,7 @@
       "pose_id": "full_sexy_P002_front"
     },
     "_meta": {
-      "title": "Pose Gallery 姿势图库 - 浏览并选择姿势原图"
+      "title": "Pose Gallery - Browse and select original pose image"
     }
   },
   "2": {
@@ -19,7 +19,7 @@
       "resolution": 768
     },
     "_meta": {
-      "title": "Depth Anything V2 - Relative - 将图库线稿转换为深度图"
+      "title": "Depth Anything V2 - Relative - Convert gallery line art to depth map"
     }
   },
   "3": {
@@ -29,7 +29,7 @@
       "weight_dtype": "default"
     },
     "_meta": {
-      "title": "Load Diffusion Model - 加载本地Krea2 Turbo BF16模型"
+      "title": "Load Diffusion Model - Load local Krea2 Turbo BF16 model"
     }
   },
   "4": {
@@ -40,7 +40,7 @@
       "device": "default"
     },
     "_meta": {
-      "title": "Load CLIP - 加载Krea2文本编码器"
+      "title": "Load CLIP - Load Krea2 text encoder"
     }
   },
   "5": {
@@ -49,7 +49,7 @@
       "vae_name": "qwen_image_vae.safetensors"
     },
     "_meta": {
-      "title": "Load VAE - 加载Krea2配套VAE"
+      "title": "Load VAE - Load the VAE that goes with Krea2"
     }
   },
   "6": {
@@ -62,7 +62,7 @@
       "text": "A full-body editorial photograph of one adult East Asian woman wearing a dark emerald green long-sleeved blouse, beige tailored trousers and brown flat shoes. Natural human proportions, realistic skin and fabric texture. A clean warm-gray photography studio, soft diffused light, subtle ground shadow, professional fashion photography. No text, no watermark."
     },
     "_meta": {
-      "title": "CLIP Text Encode (Prompt) - 描述人物与场景而不指定具体动作"
+      "title": "CLIP Text Encode (Prompt) - Describe person and scene without specifying a particular action"
     }
   },
   "7": {
@@ -74,7 +74,7 @@
       ]
     },
     "_meta": {
-      "title": "Conditioning Zero Out - 生成空负向条件"
+      "title": "Conditioning Zero Out - Generate empty negative conditioning"
     }
   },
   "8": {
@@ -85,7 +85,7 @@
       "batch_size": 1
     },
     "_meta": {
-      "title": "Empty Latent Image - 设置竖幅输出尺寸"
+      "title": "Empty Latent Image - Set portrait output size"
     }
   },
   "9": {
@@ -99,7 +99,7 @@
       "strength": 1.0
     },
     "_meta": {
-      "title": "Krea2 Control LoRA Loader - 加载Krea2专用深度控制LoRA"
+      "title": "Krea2 Control LoRA Loader - Load Krea2-specific depth control LoRA"
     }
   },
   "10": {
@@ -126,7 +126,7 @@
       "batch_mode": "independent_images"
     },
     "_meta": {
-      "title": "Krea2 Control Image Encode - 按输出尺寸编码姿态深度图"
+      "title": "Krea2 Control Image Encode - Encode pose depth map at output size"
     }
   },
   "11": {
@@ -142,7 +142,7 @@
       ]
     },
     "_meta": {
-      "title": "Krea2 Control Apply - 将姿态深度条件施加到模型"
+      "title": "Krea2 Control Apply - Apply pose depth condition to the model"
     }
   },
   "12": {
@@ -172,7 +172,7 @@
       "denoise": 1.0
     },
     "_meta": {
-      "title": "KSampler - 八步生成并遵循姿态深度条件"
+      "title": "KSampler - 8-step generation following the pose depth condition"
     }
   },
   "13": {
@@ -188,7 +188,7 @@
       ]
     },
     "_meta": {
-      "title": "VAE Decode - 解码Krea2生成结果"
+      "title": "VAE Decode - Decode Krea2 generation result"
     }
   },
   "14": {
@@ -201,7 +201,7 @@
       "filename_prefix": "images/krea2/pose_gallery/results/P002"
     },
     "_meta": {
-      "title": "Save Image - 保存Krea2姿态生图结果"
+      "title": "Save Image - Save Krea2 pose generation result"
     }
   },
   "15": {
@@ -214,7 +214,7 @@
       "filename_prefix": "images/krea2/pose_gallery/depth/P002"
     },
     "_meta": {
-      "title": "Save Image - 保存实际编码的深度控制图"
+      "title": "Save Image - Save the depth control image actually encoded"
     }
   },
   "16": {
@@ -227,7 +227,7 @@
       "filename_prefix": "images/krea2/pose_gallery/poses/P002"
     },
     "_meta": {
-      "title": "Save Image - 保存图库原图"
+      "title": "Save Image - Save gallery original image"
     }
   }
 }

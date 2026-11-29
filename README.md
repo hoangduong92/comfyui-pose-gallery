@@ -1,238 +1,238 @@
 # comfyui-pose-gallery
 
-**简体中文** · [English](README.en.md)
+[English](README.en.md)
 
-支持旧画布和 **Nodes 2.0**（ComfyUI 前端 1.57.4 实测），包括浏览选图、预览、骰子和锁定。更新后请强制刷新页面加载新版前端脚本。
+Supports both the classic canvas and **Nodes 2.0** (tested on ComfyUI frontend 1.57.4), including browsing and picking images, preview, the dice and lock. After updating, force-refresh the page to load the new frontend scripts.
 
-ComfyUI 本地中文姿势图库节点。参考并改编 [ai-pose-gallery-zh](https://github.com/wangweihong/ai-pose-gallery-zh) 的画廊界面：1,439 张原图，288 组姿势，最多 5 个视角。
-
-
-
-## 每次运行随机：独立节点
-
-添加 **image → Pose Gallery → Random Pose Gallery 随机姿势图库**，将 `image` 接入后续工作流或 Preview Image。每次执行会重新随机抽取一张原图，无需点击随机按钮。`origin` 可选 `all`（全部）、`builtin`（内置）或 `user`（自定义）。姿态按单张视角记录抽样，不自动生成或补造其他角度。
-
-原 **PoseGallery** 保留原有必填输入、固定选图、5 个输出和连线，新增可选 `language` 输入（旧工作流默认 `zh`）。两个节点在原有 5 个输出之后追加第 6 个 `action` 输出，仅包含动作名称，以英文逗号分隔，例如 `Deep kneeling backbend,Holding both heels`。所有数据对应同一张实际抽中的素材；执行后显示编号和预览。两个节点的 `language` 同时控制界面、`description` 和 `action` 输出语言；`en` 输出英文体系、分类、姿势名称和视角，`zh` 保留中文描述。其他输出不变。
-
-点击节点上的 **🎲 随机**，无需运行工作流即可按节点的来源、体系和视角筛选抽取并预览姿态。有多个候选时，点击骰子会避开当前姿态。打开 **🔒 锁定随机** 后，骰子禁用，后续运行固定输出当前 `pose_id` 对应的图像、描述和动作；锁定状态和姿态编号随工作流保存。先点击骰子或运行一次取得姿态，再锁定。锁定后修改筛选不会改变当前姿态；如果原图已删除或清理，会明确报错，不会偷偷改抽其他图片。
-
-解锁后恢复每次运行自动随机，运行抽样仍可能偶然重复。不受浏览页面筛选影响；缺失原图会跳过，无可用图片时明确报错。未锁定时，预览编号不固定下次运行的抽样。节点本身不会启动或追加任务。
-
-导入 [随机姿态预览示例](example_workflows/random_pose_preview.json)，附同名 API 工作流。
-
-随机姿势新增可选 `pose_system`（体系）和 `angle`（视角）；随机人像新增 `section`（`face` / `styling` / `custom`）。这些筛选默认 `all`，旧随机流程行为不变。
-
-![独立随机姿态节点实测](docs/random-node.png)
+A local Chinese pose gallery node for ComfyUI. Based on and adapted from the gallery interface of [ai-pose-gallery-zh](https://github.com/wangweihong/ai-pose-gallery-zh): 1,439 original images, 288 pose groups, up to 5 angles per pose.
 
 
-## 单张上传自定义姿态
 
-1. 在独立图库或节点内嵌图库的顶部点击 **上传姿态**。
-2. 选择一张现成参考图，查看预览，填写名称。另一语言名称可选；未填写时沿用已有名称，不自动翻译。顶部 **中文 / English** 切换整个图库：体系、动作分类、视角、288 组姿势名称、详情、帮助说明及上传控件。切换时保留筛选、当前姿势和视角；语言选择会在下次打开时恢复。
-3. 点击 **保存到图库**。成功后切换到“自定义”来源，清除分类、搜索等筛选，并打开新素材的大图。
-4. 在大图中点击 **使用此姿势 → ComfyUI**，写回当前节点；上传和选择都不会自动运行或排队。
+## Random on Every Run: Standalone Node
 
-内置多视角分组保持不变；上传的单图独立成组，不补造其他视角。分类与视角可选，默认未分类。
+Add **image → Pose Gallery → Random Pose Gallery**, and connect `image` to later workflow steps or to Preview Image. Each run draws a new original image at random, with no need to click the dice button. `origin` can be `all`, `builtin`, or `user` (custom). Poses are sampled as individual angle records; other angles are not generated or fabricated automatically.
 
-支持静态 PNG、JPEG、WebP，一次一张，限制 **20 MiB、3200 万像素**。服务端检查实际内容，拒绝动画、损坏图片和越界路径。完整图片转为 PNG，保留尺寸和透明度；生成 800×1000 内的 WebP 预览、400×500 内的 WebP 缩略图。节点 IMAGE 输出的透明部分合成白色。上传仅导入图片，**不自动提取、抠图、去背景或修改人物**。自定义上传目前不含批量导入、编辑和删除；内置素材可通过下方素材管理清理或替换。
+The original **PoseGallery** keeps its existing required inputs, fixed image selection, 5 outputs and wiring, and adds an optional `language` input (old workflows default to `zh`). Both nodes append a sixth output, `action`, after the original five. It contains only the action names, separated by English commas, for example `Deep kneeling backbend,Holding both heels`. All data corresponds to the same asset that was actually drawn. After execution, the ID and preview are shown. The `language` setting of both nodes controls the interface, the `description` and the `action` output together: `en` outputs the English system, categories, pose names and angles, while `zh` keeps the Chinese descriptions. The other outputs are unchanged.
 
-自定义数据保存在 **`ComfyUI/user/pose_gallery/`**，独立于节点代码与内置素材；升级代码不会覆盖：
+Click **🎲 Random** on the node to draw and preview a pose using the node's source, system and angle filters, without running the workflow. When there are several candidates, clicking the dice avoids the current pose. With **🔒 Lock Random** turned on, the dice is disabled and later runs always output the image, description and actions for the current `pose_id`. The lock state and pose ID are saved with the workflow. Click the dice or run once to get a pose first, then lock. After locking, changing filters does not change the current pose. If the original image has been deleted or cleaned up, an explicit error is raised. The node never quietly draws a different image instead.
 
-- `data/custom.json`：稳定 `u-` + UUID 编号、中英文名称、分类、原文件名、尺寸、上传时间和校验值。
-- img/（PNG）、preview/（WebP）、thumbs/（WebP）：完整图、预览与缩略图，按同一编号对应。
-- 备份时请单独备份此用户目录。本地 ComfyUI 服务的客户端共享该库，没有账号或多用户权限隔离。
-- 可用 `COMFYUI_POSE_GALLERY_USER_LIBRARY` 指定其他持久化、可写且容器内可见的目录。
+After unlocking, each run goes back to automatic random drawing. A run can still repeat by chance. Random drawing is not affected by the filters on the browse page. Missing originals are skipped, and if no image is available, an explicit error is raised. When not locked, the preview ID does not fix the next run's draw. The node itself does not start or queue any tasks.
 
-新增 **全部来源 / 内置 / 自定义** 筛选与独立数量统计；缺少内置索引时仍可上传与使用自定义素材。保留现有 **5 个输出**、旧编号和连线兼容；自定义编号用于 `pose_id`，`source_id` 元数据为空，不冒用原站编号。
+Import the [random pose preview example](example_workflows/random_pose_preview.json). A same-named API workflow is included.
 
-接口：`POST /pose_gallery/upload`，multipart 字段 `image`、`name`，可选 `other_name`、`language`（zh/en）, `category`、`angle`（unknown/front/top/bottom/side/diagonal）。成功返回201及 `record`、包含 `records` 和 `meta` 的 `catalog`；失败返回错误代码。索引加锁并原子替换，失败回滚本次新文件。`GET /pose_gallery/catalog` 保持数组格式，并增加 `origin=builtin/user`；`GET /pose_gallery/meta` 提供数量与缺失状态。图片接口只读取索引中登记的文件。
+Random pose adds optional `pose_system` (system) and `angle` inputs. Random portrait adds `section` (`face` / `styling` / `custom`). These filters default to `all`, so the behavior of old random workflows is unchanged.
 
-![自定义上传预览与名称表单](docs/custom-upload-form.png)
+![Standalone random pose node test](docs/random-node.png)
 
-![自定义素材大图](docs/custom-upload-selected.png)
 
-## 编辑、删除与替换内置姿势
+## Upload a Single Custom Pose
 
-- **整组删除**：点击图库顶部 **编辑**，直接勾选姿势卡片，再点击 **删除选中姿势**。删除的是整组及其全部视角；可先用图库现有的搜索、体系和分类缩小范围，也可全选当前结果。点击 **完成** 退出编辑。
-- **单个视角**：打开姿势大图并选中视角，在 **新窗口打开** 下方直接点击 **删除** 或 **替换**。删除只影响当前视角；替换时选择一张正确的 PNG/JPEG/WebP（最多 20 MiB、3200 万像素），确认替换即可，原 ID 和其他视角保持不变。
-- 删除会移除该素材的全部图片文件并释放空间；已删除素材不再出现在图库或随机池中。删除前会确认影响范围。
+1. Click **Upload Pose** at the top of the standalone gallery or the gallery embedded in the node.
+2. Select one ready reference image, check the preview, and fill in the name. The name in the other language is optional. If it is left blank, the existing name is used and nothing is translated automatically. The **中文 / English** toggle at the top switches the whole gallery: systems, action categories, angles, the names of the 288 pose groups, details, help text and upload controls. Switching keeps the filters, the current pose and the angle. The language choice is restored the next time the gallery opens.
+3. Click **Save to Gallery**. After success, the view switches to the "Custom" source, clears the category and search filters, and opens the full-size view of the new asset.
+4. In the full-size view, click **Use This Pose → ComfyUI** to write the pose back to the current node. Uploading and selecting never run or queue anything automatically.
 
-顶部 **管理内置素材** 专门用于插件更新后的统一处理，不显示图片列表，也无需再次勾选素材：
+Built-in multi-angle groups stay unchanged. An uploaded single image forms its own group, and no other angles are fabricated. Categories and angles are optional and default to uncategorized.
 
-| 选项 | 继续之前的操作 | 使用更新后的内置素材 |
+Supports static PNG, JPEG and WebP, one file at a time, with a limit of **20 MiB and 32 million pixels**. The server checks the actual content and rejects animations, corrupted images and out-of-bounds paths. The full image is converted to PNG and keeps its size and transparency. A WebP preview within 800×1000 and a WebP thumbnail within 400×500 are generated. Transparent areas in the node's IMAGE output are composited onto white. Upload only imports the image. It does **not automatically extract, cut out, remove the background, or modify the person**. Custom upload currently has no batch import, editing or deletion. Built-in assets can be cleaned up or replaced in the asset management section below.
+
+Custom data is stored in **`ComfyUI/user/pose_gallery/`**, separate from the node code and built-in assets. Upgrading the code does not overwrite it:
+
+- `data/custom.json`: stable `u-` + UUID IDs, Chinese and English names, categories, original file name, dimensions, upload time and checksums.
+- img/ (PNG), preview/ (WebP), thumbs/ (WebP): the full image, preview and thumbnail, matched by the same ID.
+- When backing up, back up this user directory separately. Clients of the local ComfyUI service share this library. There are no accounts and no multi-user permission isolation.
+- `COMFYUI_POSE_GALLERY_USER_LIBRARY` can point to another persistent, writable directory that is visible inside the container.
+
+Adds the **All sources / Built-in / Custom** filter with separate counts. Uploading and using custom assets still works when the built-in index is missing. The existing **5 outputs**, old IDs and wiring stay compatible. Custom IDs are used for `pose_id`, the `source_id` metadata is empty, and no original-site ID is borrowed.
+
+API: `POST /pose_gallery/upload`, with multipart fields `image` and `name`, and optional `other_name`, `language` (zh/en), `category`, and `angle` (unknown/front/top/bottom/side/diagonal). On success it returns 201 with `record`, and `catalog` containing `records` and `meta`. On failure it returns an error code. The index is locked and replaced atomically, and a failed upload rolls back its new files. `GET /pose_gallery/catalog` keeps the array format and adds `origin=builtin/user`. `GET /pose_gallery/meta` provides counts and missing status. Image endpoints only read files registered in the index.
+
+![Custom upload preview and name form](docs/custom-upload-form.png)
+
+![Custom asset full-size view](docs/custom-upload-selected.png)
+
+## Edit, Delete and Replace Built-in Poses
+
+- **Delete a whole group**: click **Edit** at the top of the gallery, tick the pose cards directly, then click **Delete Selected Poses**. This deletes the whole group and all of its angles. You can narrow the scope first with the gallery's search, system and category filters, or select all current results. Click **Done** to exit editing.
+- **A single angle**: open the pose full-size view and select an angle, then click **Delete** or **Replace** below **Open in New Window**. Delete only affects the current angle. For a replacement, choose one valid PNG/JPEG/WebP (up to 20 MiB and 32 million pixels) and confirm. The original ID and the other angles stay unchanged.
+- Deletion removes all image files of that asset and frees the space. Deleted assets no longer appear in the gallery or the random pool. The scope of the change is confirmed before deletion.
+
+The **Manage Built-in Assets** button at the top is for unified handling after a plugin update. It does not show an image list and does not require ticking assets again:
+
+| Option | Action taken before | Use the updated built-in asset |
 | --- | --- | --- |
-| 以前删除的姿势 | 再次删除 | 保留，并停止继续删除这些素材 |
-| 以前替换的姿势 | 再次使用我的替换图 | 使用内置图，并停止继续替换这些素材 |
+| Previously deleted poses | Delete again | Keep them, and stop deleting these assets |
+| Previously replaced poses | Use my replacement image again | Use the built-in image, and stop replacing these assets |
 
-两个选项独立选择，点击 **执行** 后显示删除、替换、保留和失败数量。这里只处理本地已有文件，不下载素材；选择保留时若文件尚未恢复，会报告失败并保留相应操作记录，供更新后重试。
+The two options are chosen independently. After clicking **Run**, the counts of deleted, replaced, kept and failed items are shown. This only handles files that already exist locally and does not download any assets. If Keep is selected while the files have not been restored, the item is reported as failed and its operation record is kept, so it can be retried after the update.
 
-插件启动、浏览和更新后都不会自动清理或替换。操作记录保存在 `ComfyUI/user/pose_gallery/data/builtin_changes.json`，替换源文件保存在 `ComfyUI/user/pose_gallery/replacements/<id>/<revision>/`；备份时一起保存，同一服务的客户端共享这些数据。替换源和历史版本会保留。基础索引不修改，文件操作只允许登记的内置 ID，拒绝越界路径和符号链接。删除工作目录图片不会清理 Git 历史对象。
+Plugin startup, browsing and updates never clean up or replace anything automatically. Operation records are saved in `ComfyUI/user/pose_gallery/data/builtin_changes.json`, and replacement source files are saved in `ComfyUI/user/pose_gallery/replacements/<id>/<revision>/`. Both are saved together when backing up, and clients of the same service share this data. Replacement sources and history versions are kept. The base index is not modified. File operations only allow registered built-in IDs, and out-of-bounds paths and symbolic links are rejected. Deleting images from the working directory does not clean up Git history objects.
 
-开发接口：`GET /pose_gallery/manage/summary` 返回删除、替换记录数量；`POST /pose_gallery/manage/plan` 可接受 `{choices: {deleted: "delete" / "keep", replaced: "replace" / "keep"}}` 统一规划，或 `{ids, mode}` 规划指定素材；`POST /pose_gallery/manage/apply` 接受规划返回的 `{request, token}` 执行。`POST /pose_gallery/manage/replacement` 接受 multipart `id`、`image`，校验图片并准备替换源。界面将内部规划与执行合并为一次用户操作。正在运行的旧服务可通过兼容接口完成相同操作，无需为更新界面中断任务。
+Developer API: `GET /pose_gallery/manage/summary` returns the number of delete and replace records. `POST /pose_gallery/manage/plan` accepts `{choices: {deleted: "delete" / "keep", replaced: "replace" / "keep"}}` for unified planning, or `{ids, mode}` to plan specified assets. `POST /pose_gallery/manage/apply` accepts the `{request, token}` returned by planning and executes it. `POST /pose_gallery/manage/replacement` accepts multipart `id` and `image`, validates the image and prepares the replacement source. The interface merges internal planning and execution into one user action. A running old service can perform the same operations through the compatibility endpoints, so tasks do not need to be interrupted for an interface update.
 
 
-## 使用
+## Usage
 
-添加 **image → Pose Gallery → Pose Gallery 姿势图库**，点击“浏览姿势图库”，按中英文关键词、编号或 ID 搜索，使用体系、动作和视角筛选。点卡片进入大图，切换视角，点击“使用此姿势 → ComfyUI”。所选 ID 会保存在节点及工作流中，节点显示当前原图。
+Add **image → Pose Gallery → Pose Gallery**, click "Browse Pose Gallery", search by Chinese or English keyword, number or ID, and filter by system, action and angle. Click a card to open the full-size view, switch angles, and click "Use This Pose → ComfyUI". The selected ID is saved in the node and the workflow, and the node shows the current original image.
 
-输出：`image`（RGB，900×1200）、`width`、`height`、`pose_id`、`description`、`action`。`action` 只保留姿势名称，将 `·` / `・` 分隔符替换为英文逗号，不附加体系、分类或视角，并跟随 `language` 选择语言。固定选图节点的语言输入会与图库语言选择同步，并随工作流保存；切换语言后重新运行，`description` 才会更新。自定义素材使用已填写的对应语言名称，未提供译名的自定义文字仍沿用原文。输出 `image` 可连接 Depth Anything、图像预览及其他图像节点。不自动入队；用户点击 ComfyUI“运行”开始生成。
+Outputs: `image` (RGB, 900×1200), `width`, `height`, `pose_id`, `description`, `action`. `action` keeps only the pose names and replaces the `·` / `・` separators with English commas. It does not add the system, category or angle, and it follows the `language` setting. The language input of the fixed-selection node syncs with the gallery's language selection and is saved with the workflow. After switching language, run again so that `description` updates. Custom assets use the name filled in for the matching language. Custom text without a translation keeps its original wording. The `image` output can connect to Depth Anything, image preview and other image nodes. It is not queued automatically. The user clicks ComfyUI "Run" to start generation.
 
-## 工作流选择
+## Workflow Selection
 
-| 工作流 | 输入与用途 | 本地实测 |
+| Workflow | Inputs and purpose | Local test |
 | --- | --- | --- |
-| [MOSS 深度控制参考版](example_workflows/pose_gallery_moss_sft50_reference.json) | 图库姿势 → Depth Anything 深度图 → 根据文字生成角色 | SFT 50 步，ER-SDE，896×1184，约 46.4 秒 |
-| [Anima 动漫姿态生图](example_workflows/pose_gallery_anima_lllite_v2.json) | 图库线稿 + 文字 → Anima LLLite v2 生成动漫人物 | Miaomiao Harem Anima 1.1、动作关键词联动，30 步、CFG4 |
-| [Qwen Image 2.1 两阶段换脸换装与姿态编辑](example_workflows/01_QwenImage2.1_换脸换装与姿态编辑_两阶段.json) | 人物＋服装＋人像先替换，再按图库姿势编辑 | 两阶段各25步，第二阶段PoseStudio V2，896×1184 |
-| [Qwen Image 2.1 双人姿态编辑](example_workflows/02_QwenImage2.1_PoseGallery_双人姿态编辑实测.json) | 双人姿势 + 两张人物参考，收录本机保存配置；[输入顺序和使用说明](example_workflows/qwen21_pair_pose_gallery.md) | 25 步，Euler/simple；本次收录仅做结构与素材校验 |
-| [Z-Image-Turbo 深度控制实测](example_workflows/z_image_turbo_pose_gallery.md) | 图库姿势 → Depth Anything V2 → Union 2.1 2602 八步控制 | 8 步、CFG1；四组结果含空白脸及动作偏差，附 0.65 强度对照；与 issue 原 Union v1 有版本差异 |
-| [Krea2 深度控制](example_workflows/pose_gallery_krea2_depth.json) | 图库姿势 → Depth Anything V2 → Krea2 Turbo 深度控制文生图 | 8 步，ER-SDE，896×1184，热加载约 9.4 秒 |
+| [MOSS depth control reference version](example_workflows/pose_gallery_moss_sft50_reference.json) | Gallery pose → Depth Anything depth map → character generated from text | SFT 50 steps, ER-SDE, 896×1184, about 46.4 seconds |
+| [Anima anime pose generation](example_workflows/pose_gallery_anima_lllite_v2.json) | Gallery line art + text → Anima LLLite v2 generates an anime character | Miaomiao Harem Anima 1.1, action keyword linking, 30 steps, CFG 4 |
+| [Qwen Image 2.1 two-stage face and outfit swap with pose edit](example_workflows/01_QwenImage2.1_换脸换装与姿态编辑_两阶段.json) | Person, costume and portrait are replaced first, then edited to the gallery pose | 25 steps per stage; stage 2 uses PoseStudio V2, 896×1184 |
+| [Qwen Image 2.1 two-person pose edit](example_workflows/02_QwenImage2.1_PoseGallery_双人姿态编辑实测.json) | Two-person pose + two person references. Includes the locally saved configuration; [input order and usage](example_workflows/qwen21_pair_pose_gallery.md) | 25 steps, Euler/simple. This inclusion only validated structure and assets |
+| [Z-Image-Turbo depth control test](example_workflows/z_image_turbo_pose_gallery.md) | Gallery pose → Depth Anything V2 → Union 2.1 2602 8-step control | 8 steps, CFG 1. Four result sets include blank faces and action deviations, with a 0.65-strength comparison attached. The Union version differs from the issue's original Union v1 |
+| [Krea2 depth control](example_workflows/pose_gallery_krea2_depth.json) | Gallery pose → Depth Anything V2 → Krea2 Turbo depth-controlled text-to-image | 8 steps, ER-SDE, 896×1184, about 9.4 seconds with the model already loaded |
 
-下方提供实际 ComfyUI 截图及姿势与成图对照。运行时间受硬件、模型加载与缓存影响。
+Actual ComfyUI screenshots and pose-to-result comparisons are provided below. Run times depend on hardware, model loading and caching.
 
-## 安装
+## Installation
 
-在 `ComfyUI/custom_nodes` 目录执行：
+Run this in the `ComfyUI/custom_nodes` directory:
 
 ```bash
 git clone https://github.com/wangweihong/comfyui-pose-gallery.git
 ```
 
-重启 ComfyUI 并刷新浏览器。仓库已直接包含 **1,439 张原尺寸 PNG、1,439 张 JPG 缩略图和中文索引**。克隆后即可离线浏览、预览原图，并将所选姿势输出给工作流，无需运行额外的素材下载脚本。完整素材约 660 MB。
+Restart ComfyUI and refresh the browser. The repository already includes **1,439 original PNGs at full size, 1,439 JPG thumbnails, and the Chinese index**. After cloning you can browse and preview the original images offline, and send the selected pose to the workflow. No extra asset download script is needed. The full asset set is about 660 MB.
 
 ```text
 comfyui-pose-gallery/
 └── library/
-    ├── data/       # 中文姿势索引和分类
-    ├── img/        # 1,439 张原尺寸 PNG，900×1200
-    ├── thumbs/     # 1,439 张缩略图 JPG，300×400
-    └── SOURCE.json # 素材来源和版本
+    ├── data/       # Chinese pose index and categories
+    ├── img/        # 1,439 original PNGs, 900×1200
+    ├── thumbs/     # 1,439 thumbnail JPGs, 300×400
+    └── SOURCE.json # asset source and version
 ```
 
-### 已安装旧版：补齐原图
+### Old Installs: Fill In Original Images
 
-旧版仓库仅包含缩略图，可能出现“图库能浏览，但使用此姿势后节点不显示图片”。在节点目录更新即可：
+Older repository versions only included thumbnails. This could cause "the gallery browses, but the node shows no image after Use This Pose". Update inside the node directory:
 
 ```bash
 cd ComfyUI/custom_nodes/comfyui-pose-gallery
 git pull
 ```
 
-更新后重启 ComfyUI，并强制刷新浏览器（Ctrl+Shift+R）。如果更新工具不会补齐素材，确认当前安装目录下存在 `library/img/`；不要只复制 `web/` 或缩略图目录。
+After updating, restart ComfyUI and force-refresh the browser (Ctrl+Shift+R). If the update tool does not fill in the assets, confirm that `library/img/` exists in the current install directory. Do not copy only `web/` or the thumbnail directory.
 
-若原图加载失败，节点会显示对应图片路径和更新提示，不再只显示空白。使用 `COMFYUI_POSE_GALLERY_LIBRARY` 时，该自定义目录也必须包含完整的 `data/`、`img/` 和 `thumbs/`。
+If an original image fails to load, the node shows the image path and an update hint instead of a blank. When using `COMFYUI_POSE_GALLERY_LIBRARY`, that custom directory must also contain the complete `data/`, `img/` and `thumbs/`.
 
-`scripts/install_library.py` 保留用于手动修复或从已有的原图库 Git clone 复制素材，正常安装不需要执行它。
+`scripts/install_library.py` is kept for manual repair, or for copying assets from an existing Git clone of the original image library. Normal installation does not need it.
 
-节点依赖均使用 ComfyUI 已有的 Pillow、NumPy、PyTorch、aiohttp。
+Node dependencies all use Pillow, NumPy, PyTorch and aiohttp, which ComfyUI already has.
 
-高级：`COMFYUI_POSE_GALLERY_LIBRARY` 可指定服务器上已有的完整图库根目录（含 data、img、thumbs）；默认使用本插件 `library/`。浏览器只能读取元数据允许的图片，路径穿越和外部文件符号链接会被拒绝。
+Advanced: `COMFYUI_POSE_GALLERY_LIBRARY` can point to a complete existing gallery root on the server (containing data, img and thumbs). The default is this plugin's `library/`. The browser can only read images that the metadata allows. Path traversal and symbolic links to external files are rejected.
 
-## Depth Anything → MOSS SFT 50 步
+## Depth Anything → MOSS SFT 50 Steps
 
-导入 `example_workflows/pose_gallery_moss_sft50.json`；`.api.json` 是服务端 API 格式。
+Import `example_workflows/pose_gallery_moss_sft50.json`. `.api.json` is the server API format.
 
-链路：Pose Gallery → Depth Anything V2 Large → 1056×1408 等比缩放 → MOSS-Image Color/Depth Control → MOSS SFT → 保存。
+Chain: Pose Gallery → Depth Anything V2 Large → proportional scaling to 1056×1408 → MOSS-Image Color/Depth Control → MOSS SFT → Save.
 
-工作流依赖：
+Workflow dependencies:
 
-- ComfyUI 0.43.0（本机已测试），含原生 MOSSImageControl、MOSS 模型支持。
-- `comfyui_controlnet_aux`，Depth Anything V2 Large 权重。
+- ComfyUI 0.43.0 (tested locally), including the native MOSSImageControl and MOSS model support.
+- `comfyui_controlnet_aux`, and the Depth Anything V2 Large weights.
 - `models/diffusion_models/moss/moss_image_sft_bf16.safetensors`
 - `models/text_encoders/moss/qwen3.5_9b_int8_convrot.safetensors`
 - `models/vae/moss/flux2-vae.safetensors`
-- `models/loras/moss/moss_image_color_depth_control.safetensors`，来自 [Comfy-Org/MOSS-Image](https://huggingface.co/Comfy-Org/MOSS-Image)，适配器作者 [darask0](https://huggingface.co/darask0/MOSS-Image-color-depth-control)。
+- `models/loras/moss/moss_image_color_depth_control.safetensors`, from [Comfy-Org/MOSS-Image](https://huggingface.co/Comfy-Org/MOSS-Image). Adapter author: [darask0](https://huggingface.co/darask0/MOSS-Image-color-depth-control).
 
-50 步、CFG 3、Euler、sgm_uniform、Shift 5、负向跳过单流层 22。控制 LoRA 强度 1.0；深度强度 0.75，开始 0，结束 0.5。提前结束深度控制用于减少素体外观。深度输入采用近白远黑的灰度图。
+50 steps, CFG 3, Euler, sgm_uniform, Shift 5, and negative skips single-stream layer 22. Control LoRA strength 1.0. Depth strength 0.75, start 0, end 0.5. Ending depth control early reduces the bare-body appearance. The depth input is a grayscale image with near areas white and far areas black.
 
-切换姿势时，同时调整正向提示词中的动作；描述服装、脸部、环境和光线。深度图约束轮廓与前后关系，手指和脸部仍由模型生成。调整分辨率时，同时修改深度缩放和 Empty Flux 2 Latent 的尺寸。若想更严格约束，逐步调高 depth strength/end_percent。
+When switching poses, also adjust the actions in the positive prompt. Describe the costume, face, environment and lighting. The depth map constrains the outline and front-to-back relationships. Fingers and face are still generated by the model. When changing the resolution, change both the depth scaling and the Empty Flux 2 Latent size. For stricter constraint, raise depth strength / end_percent step by step.
 
-运行保存路径相对于 **ComfyUI output**：
+Save paths for runs are relative to **ComfyUI output**:
 
 - `images/moss/pose/depth/pose_depth_*.png`
 - `images/moss/pose/result/moss_sft50_pose_*.png`
 
-PNG 包含实际 API 参数和可导入工作流。开发工作区的 `images/moss/pose/` 另外保留实测文件、历史和界面证据；这些本机文件不包含在此源码仓库中。
+PNGs contain the actual API parameters and an importable workflow. The development workspace's `images/moss/pose/` also keeps the test files, history and interface evidence. These local files are not included in this source repository.
 
-## 参考简化版 ER-SDE 工作流
+## Reference Simplified ER-SDE Workflow
 
-导入 `example_workflows/pose_gallery_moss_sft50_reference.json` 使用参考版；对应的 `.api.json` 可通过 ComfyUI API 执行。该版本参考 `moss_image_control_depth_simple.json` 的采样配置，接入 Pose Gallery 和 Depth Anything，并使用常规 SFT 50 步。
+Import `example_workflows/pose_gallery_moss_sft50_reference.json` to use the reference version. The matching `.api.json` can be run through the ComfyUI API. This version uses the sampling configuration of `moss_image_control_depth_simple.json`, connects Pose Gallery and Depth Anything, and uses standard SFT 50 steps.
 
-- 参考文件的 101 号节点使用 `moss_image_color_depth_control.safetensors`，本机对应 `moss/moss_image_color_depth_control.safetensors`。
-- 该 [Comfy-Org 文件](https://huggingface.co/Comfy-Org/MOSS-Image/blob/main/loras/moss_image_color_depth_control.safetensors) 与作者的 [moss-control.safetensors](https://huggingface.co/darask0/MOSS-Image-color-depth-control/blob/main/moss-control.safetensors) 字节一致，SHA-256 均为 `e5c0c3efd05e4269207a39de6005798f14c90c6687c89c54eaffe4b76c43a763`。
-- 采用参考参数：ER-SDE、simple、TSR 0.95 / sigma 1、CFG 3、Shift 5、深度强度 0.5、控制范围 0–0.6。
-- 参考文件 SLG 标题写着第 22 层，实际 `single_layers` 为 `24`；此版本明确采用实际数值 24。
-- 参考文件外层为 24 步，本版保留用户要求的 50 步。主模型使用本机 SFT BF16；Turbo LoRA 不启用。
-- 深度图按原比例缩放到约 1 MP，通过 GetImageSize 自动连接潜空间宽高；使用兼容 MOSS 的 EmptyFlux2LatentImage。
-- 结果保存为 `images/moss/pose/depth/reference_depth_*.png` 和 `images/moss/pose/result/reference_ersde_sft50_*.png`（相对于 ComfyUI output）。
+- Node 101 of the reference file uses `moss_image_color_depth_control.safetensors`, which corresponds locally to `moss/moss_image_color_depth_control.safetensors`.
+- The [Comfy-Org file](https://huggingface.co/Comfy-Org/MOSS-Image/blob/main/loras/moss_image_color_depth_control.safetensors) and the author's [moss-control.safetensors](https://huggingface.co/darask0/MOSS-Image-color-depth-control/blob/main/moss-control.safetensors) are byte-identical. Both have SHA-256 `e5c0c3efd05e4269207a39de6005798f14c90c6687c89c54eaffe4b76c43a763`.
+- Reference parameters adopted: ER-SDE, simple, TSR 0.95 / sigma 1, CFG 3, Shift 5, depth strength 0.5, control range 0–0.6.
+- The reference file's SLG title says layer 22, but the actual `single_layers` value is `24`. This version explicitly uses the actual value 24.
+- The reference file's outer loop is 24 steps. This version keeps the 50 steps the user requested. The main model is the local SFT BF16. Turbo LoRA is not enabled.
+- The depth map is scaled proportionally to about 1 MP. GetImageSize connects the latent width and height automatically. The MOSS-compatible EmptyFlux2LatentImage is used.
+- Results are saved as `images/moss/pose/depth/reference_depth_*.png` and `images/moss/pose/result/reference_ersde_sft50_*.png` (relative to ComfyUI output).
 
-### MOSS 使用步骤与示例
+### MOSS Steps and Example
 
-1. 安装 `comfyui_controlnet_aux` 并准备上文模型。导入[ER-SDE 参考版工作流](example_workflows/pose_gallery_moss_sft50_reference.json)，在模型节点选择本机权重。
-2. 在 Pose Gallery 浏览图库并点击“使用此姿势 → ComfyUI”，检查节点原图是否显示。
-3. 修改正向提示词中的人物、服装、场景和动作，再运行。Depth Anything 自动从图库线稿生成深度图，MOSS 根据深度与文字生图。
-4. 在 `output/images/moss/pose/depth/` 和 `output/images/moss/pose/result/` 查看深度图及成图。
+1. Install `comfyui_controlnet_aux` and prepare the models above. Import the [ER-SDE reference workflow](example_workflows/pose_gallery_moss_sft50_reference.json), then select the local weights in the model nodes.
+2. Browse the gallery in Pose Gallery and click "Use This Pose → ComfyUI". Check that the node shows the original image.
+3. Edit the person, costume, scene and action in the positive prompt, then run. Depth Anything generates the depth map from the gallery line art automatically, and MOSS generates the image from the depth and text.
+4. Check the depth map and the result under `output/images/moss/pose/depth/` and `output/images/moss/pose/result/`.
 
-以下为参考版 ER-SDE 50 步的实际运行截图；深度强度 0.5、控制范围 0–0.6，完整参数见上文。截图展示采样与输出区域，导入 JSON 可查看完整连线。
+Below are actual run screenshots of the reference ER-SDE 50-step workflow. Depth strength is 0.5 and the control range is 0–0.6. Full parameters are listed above. The screenshot shows the sampling and output areas. Import the JSON to see the full wiring.
 
-![MOSS ER-SDE 50步工作流实测截图](docs/images/moss_ersde_workflow.png)
+![MOSS ER-SDE 50-step workflow test screenshot](docs/images/moss_ersde_workflow.png)
 
-| 图库原图：P031 正面 | Depth Anything 深度图 | MOSS 生成结果 |
+| Gallery original: P031 front | Depth Anything depth map | MOSS generated result |
 | --- | --- | --- |
-| ![P031跪姿原图](library/img/full_sexy_P031_front.png) | ![P031深度图](docs/images/moss_reference_depth.png) | ![MOSS跪姿生成结果](docs/images/moss_reference_result.png) |
+| ![P031 kneeling original](library/img/full_sexy_P031_front.png) | ![P031 depth map](docs/images/moss_reference_depth.png) | ![MOSS kneeling result](docs/images/moss_reference_result.png) |
 
-姿势 ID：`full_sexy_P031_front`。示例人物穿绿色上衣与米色长裤，姿态为跪姿、双手置于脑后。深度约束整体轮廓，人物细节和背景由提示词生成。
+Pose ID: `full_sexy_P031_front`. The example person wears a green top and beige long pants, in a kneeling pose with both hands behind the head. The depth map constrains the overall outline. The person's details and the background are generated from the prompt.
 
-## Qwen Image 2.1 · 换脸换装与姿态编辑
+## Qwen Image 2.1 · Face and Outfit Swap with Pose Edit
 
-旧工作流已直接替换并按实际功能命名，不再沿用错误的 MOSS 名称。
+The old workflow has been replaced directly and renamed to match its actual function. The incorrect MOSS name is no longer used.
 
-| 工作流 | 可视化 JSON | API JSON | 作用 |
+| Workflow | Visual JSON | API JSON | Role |
 | --- | --- | --- | --- |
-| 01 两阶段换脸换装与姿态编辑 | [导入](example_workflows/01_QwenImage2.1_换脸换装与姿态编辑_两阶段.json) | [API](example_workflows/01_QwenImage2.1_换脸换装与姿态编辑_两阶段.api.json) | 第一阶段换脸换装，第二阶段通过PoseStudio V2迁移姿势 |
+| 01 two-stage face and outfit swap with pose edit | [Import](example_workflows/01_QwenImage2.1_换脸换装与姿态编辑_两阶段.json) | [API](example_workflows/01_QwenImage2.1_换脸换装与姿态编辑_两阶段.api.json) | Stage 1 swaps face and outfit. Stage 2 transfers the pose through PoseStudio V2 |
 
-需要同时安装 pose、portrait、costume 三个图库。请先将[附带原人物图](example_workflows/assets/h3_bfs_original_teal_character_20261014.png)复制到 `ComfyUI/input/`，或在 Load Image 中选择自己的参考图。模型路径、参考职责和测试范围见[完整指南](example_workflows/qwen21_gallery_workflows.md)。
+Requires the pose, portrait and costume galleries to be installed together. First copy the [bundled original person image](example_workflows/assets/h3_bfs_original_teal_character_20261014.png) to `ComfyUI/input/`, or choose your own reference image in Load Image. For model paths, reference roles and test scope, see the [full guide](example_workflows/qwen21_gallery_workflows.md).
 
-01 保留已经成功的第一阶段配置。第二阶段使用**图1姿势图库线稿、图2第一阶段解码成图**，仅第二阶段模型分支加载 QI2.1 PoseStudio V2 LoRA（强度1）。25步、CFG1、Euler/simple、固定种子2026103002。完整链路已实测，第一阶段输出与修复前结果的RGB像素完全相同；P003的背侧转身、回头和扶腰已跟随。其他姿势、手指与服装背面细节仍需检查。
+01 keeps the stage 1 configuration that already worked. Stage 2 uses **image 1 = gallery pose line art, image 2 = the stage 1 decoded result**. Only the stage 2 model branch loads the QI2.1 PoseStudio V2 LoRA (strength 1). 25 steps, CFG 1, Euler/simple, fixed seed 2026103002. The full chain has been tested. The stage 1 output has RGB pixels identical to the result before the fix. P003's back-facing turn, looking back and hand on the waist are followed. Other poses, fingers and back costume details still need checking.
 
-![第一阶段人物与服装替换](docs/images/qwen21_gallery/stage1.png)
+![Stage 1 person and costume replacement](docs/images/qwen21_gallery/stage1.png)
 
-![第二阶段姿势编辑](docs/images/qwen21_gallery/stage2.png)
+![Stage 2 pose edit](docs/images/qwen21_gallery/stage2.png)
 
-## Krea2 · Pose Gallery 深度控制
+## Krea2 · Pose Gallery Depth Control
 
-导入 [Krea2 深度工作流](example_workflows/pose_gallery_krea2_depth.json)，或使用 [P002 站姿对照版](example_workflows/pose_gallery_krea2_depth_standing.json)。两份工作流均有同名 `.api.json`。链路为 Pose Gallery → Depth Anything V2 Large → Krea2 Control Image Encode / Apply → Krea2 Turbo；具体依赖、模型路径和操作步骤见[完整使用说明](example_workflows/krea2_pose_gallery.md)。
+Import the [Krea2 depth workflow](example_workflows/pose_gallery_krea2_depth.json), or use the [P002 standing-pose comparison version](example_workflows/pose_gallery_krea2_depth_standing.json). Both workflows have a same-named `.api.json`. The chain is Pose Gallery → Depth Anything V2 Large → Krea2 Control Image Encode / Apply → Krea2 Turbo. For specific dependencies, model paths and steps, see the [full usage guide](example_workflows/krea2_pose_gallery.md).
 
-本地实测在相同提示词和种子下，仅切换图库姿势，分别生成对应跪姿与站姿。提示词只描述人物、服装、场景和画风，无需填写固定动作。896×1184、8 步、CFG 1、ER-SDE/simple、深度控制强度 1；首轮含模型冷加载约 67.8 秒，模型已加载后约 9.4 秒。它是文生图流程，人物由文字生成，没有人物身份参考图输入。
+In local tests with the same prompt and seed, changing only the gallery pose produced the matching kneeling and standing poses. The prompt only describes the person, costume, scene and art style. No fixed action needs to be filled in. 896×1184, 8 steps, CFG 1, ER-SDE/simple, depth control strength 1. The first run included a model cold load of about 67.8 seconds. After the model was loaded, it took about 9.4 seconds. This is a text-to-image flow: the person is generated from text, and there is no person identity reference image input.
 
-| 图库原图 | Krea2 生成结果 |
+| Gallery original | Krea2 result |
 | --- | --- |
-| ![P031跪姿原图](library/img/full_sexy_P031_front.png) | ![Krea2跪姿结果](example_workflows/assets/krea2_p031_result.png) |
-| ![P002站姿原图](library/img/full_sexy_P002_front.png) | ![Krea2站姿结果](example_workflows/assets/krea2_p002_result.png) |
+| ![P031 kneeling original](library/img/full_sexy_P031_front.png) | ![Krea2 kneeling result](example_workflows/assets/krea2_p031_result.png) |
+| ![P002 standing original](library/img/full_sexy_P002_front.png) | ![Krea2 standing result](example_workflows/assets/krea2_p002_result.png) |
 
-原图、深度图和成图分别保存在 `output/images/krea2/pose_gallery/poses/`、`depth/` 和 `results/`。目前只验证上述两组，手脚细节和精确关节角度仍可能偏离参考；详细记录见[实测摘要](example_workflows/pose_gallery_krea2_validation.json)。
+The original, depth and result images are saved in `output/images/krea2/pose_gallery/poses/`, `depth/` and `results/`. Only the two sets above have been verified so far. Hand and foot details and exact joint angles may still deviate from the reference. For detailed records, see the [test summary](example_workflows/pose_gallery_krea2_validation.json).
 
-## Anima · 图库姿态与动作关键词联动
+## Anima · Gallery Pose and Action Keyword Linking
 
-导入 [Anima LLLite v2 工作流](example_workflows/pose_gallery_anima_lllite_v2.json)，按[依赖和操作说明](example_workflows/anima_pose_gallery.md)准备主模型、编码器、VAE及LLLite v2控制权重。示例已替换为本地工作流 `7e7b00cd-133b-4b2f-8212-1ee3d87338ea` 的已保存版本：Miaomiao Harem Anima 1.1，图库线稿控制姿态，`action → Show Text → Concatenate Text` 将动作关键词追加到正向提示词。原提示词、连线与旁路状态保持来源配置，详见操作说明。
+Import the [Anima LLLite v2 workflow](example_workflows/pose_gallery_anima_lllite_v2.json). Prepare the main model, encoder, VAE and LLLite v2 control weights following the [dependency and operation guide](example_workflows/anima_pose_gallery.md). The example has been replaced with the saved version of local workflow `7e7b00cd-133b-4b2f-8212-1ee3d87338ea`: Miaomiao Harem Anima 1.1, gallery line art controls the pose, and `action → Show Text → Concatenate Text` appends the action keywords to the positive prompt. The original prompt, wiring and bypass state keep the source configuration. See the guide for details.
 
-新版默认 30 步、CFG4、ER-SDE/simple、控制强度 1、范围 0–0.9，约 1MP 等比缩放。下方 8 组结果属于旧 Anima Base v1 均衡工作流（强度 0.75），当时模型已加载时平均约 9.4 秒/张。主要动作有跟随；单膝跪和俯卧存在肩部构造线转成服装/装饰的问题，蹲姿头部角度有偏移，其他姿势与随机种子仍需分别评估。
+The new default is 30 steps, CFG 4, ER-SDE/simple, control strength 1, range 0–0.9, with proportional scaling to about 1 MP. The 8 sets of results below belong to the old Anima Base v1 balanced workflow (strength 0.75). At that time, the average was about 9.4 seconds per image with the model loaded. Main actions are followed. For single-knee kneeling and prone poses, the shoulder structure lines turn into costume or decoration. The crouching head angle is offset. Other poses and random seeds still need separate evaluation.
 
-![旧Anima Base v1工作流历史实测截图](docs/images/anima/workflow.png)
+![Old Anima Base v1 workflow historical test screenshot](docs/images/anima/workflow.png)
 
-每组左侧为图库姿势，右侧为实际Anima生成结果：
+The left side of each set is the gallery pose, and the right side is the actual Anima result:
 
-![Anima八组姿势与结果对照](docs/images/anima/comparison.png)
+![Anima 8-pose comparison: pose and result](docs/images/anima/comparison.png)
 
-[逐组原图、成图和评价](example_workflows/anima_pose_gallery.md) · [JSON实测记录](example_workflows/pose_gallery_anima_validation.json)。
+[Per-set original, result and evaluation](example_workflows/anima_pose_gallery.md) · [JSON test record](example_workflows/pose_gallery_anima_validation.json).
 
-## 素材和许可
+## Assets and License
 
-节点代码及改编的画廊页面遵循 MIT；保留上游声明，详见 LICENSE、NOTICE.md。图片及原始数据权利属于原作者ギア，中文数据由 Anhao 整理，不适用代码 MIT 许可。仓库的 `library/img/`、`library/thumbs/` 和 `library/data/` 包含来自原图库的原尺寸图片、缩略图及中文索引，并保留素材来源和上游许可说明；这些素材不适用节点代码的 MIT 许可。原站链接和来源说明保留，已移除上游统计脚本。
+Node code and the adapted gallery page follow MIT. Upstream notices are kept; see LICENSE and NOTICE.md. The images and original data belong to the original artist ギア, and the Chinese data was compiled by Anhao. The code's MIT license does not apply to them. The repository's `library/img/`, `library/thumbs/` and `library/data/` contain full-size images, thumbnails and the Chinese index from the original gallery. Their asset source and upstream license notices are kept, and these assets are not covered by the node code's MIT license. Original site links and source notes are kept. The upstream statistics script has been removed.
 
-## 验证
+## Verification
 
-`python -m unittest discover -s tests -v` 检查目录边界、非法 ID、文件缺失和符号链接逃逸。本次还实际验证了 ComfyUI 注册、图库接口、浏览器搜索与视角切换、选择写回和完整 SFT 50 步生成。
+`python -m unittest discover -s tests -v` checks directory boundaries, invalid IDs, missing files and symlink escapes. This round also verified ComfyUI registration, the gallery endpoints, browser search and angle switching, selection write-back, and a full SFT 50-step generation.
 
 ```bash
 node --test tests/test_random_frontend.cjs

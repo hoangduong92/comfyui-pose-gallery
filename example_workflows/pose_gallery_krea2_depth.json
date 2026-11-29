@@ -67,7 +67,7 @@
       "widgets_values": [
         "full_sexy_P031_front"
       ],
-      "title": "Pose Gallery 姿势图库 - 浏览并选择姿势原图"
+      "title": "Pose Gallery - Browse and select original pose image"
     },
     {
       "id": 2,
@@ -123,7 +123,7 @@
         "depth_anything_v2_vitl.pth",
         768
       ],
-      "title": "Depth Anything V2 - Relative - 将图库线稿转换为深度图"
+      "title": "Depth Anything V2 - Relative - Convert gallery line art to depth map"
     },
     {
       "id": 3,
@@ -174,7 +174,7 @@
         "diffusion_models/krea2_turbo_bf16.safetensors",
         "default"
       ],
-      "title": "Load Diffusion Model - 加载本地Krea2 Turbo BF16模型"
+      "title": "Load Diffusion Model - Load local Krea2 Turbo BF16 model"
     },
     {
       "id": 4,
@@ -234,7 +234,7 @@
         "krea2",
         "default"
       ],
-      "title": "Load CLIP - 加载Krea2文本编码器"
+      "title": "Load CLIP - Load Krea2 text encoder"
     },
     {
       "id": 5,
@@ -277,7 +277,7 @@
       "widgets_values": [
         "qwen_image_vae.safetensors"
       ],
-      "title": "Load VAE - 加载Krea2配套VAE"
+      "title": "Load VAE - Load the VAE that goes with Krea2"
     },
     {
       "id": 6,
@@ -325,7 +325,7 @@
       "widgets_values": [
         "A full-body editorial photograph of one adult East Asian woman wearing a dark emerald green long-sleeved blouse, beige tailored trousers and brown flat shoes. Natural human proportions, realistic skin and fabric texture. A clean warm-gray photography studio, soft diffused light, subtle ground shadow, professional fashion photography. No text, no watermark."
       ],
-      "title": "CLIP Text Encode (Prompt) - 描述人物与场景而不指定具体动作"
+      "title": "CLIP Text Encode (Prompt) - Describe person and scene without specifying a particular action"
     },
     {
       "id": 7,
@@ -362,7 +362,7 @@
         "Node name for S&R": "ConditioningZeroOut"
       },
       "widgets_values": [],
-      "title": "Conditioning Zero Out - 生成空负向条件"
+      "title": "Conditioning Zero Out - Generate empty negative conditioning"
     },
     {
       "id": 8,
@@ -423,7 +423,7 @@
         1184,
         1
       ],
-      "title": "Empty Latent Image - 设置竖幅输出尺寸"
+      "title": "Empty Latent Image - Set portrait output size"
     },
     {
       "id": 9,
@@ -479,7 +479,7 @@
         "text2image/krea2/depth-control-lora.safetensors",
         1.0
       ],
-      "title": "Krea2 Control LoRA Loader - 加载Krea2专用深度控制LoRA"
+      "title": "Krea2 Control LoRA Loader - Load Krea2-specific depth control LoRA"
     },
     {
       "id": 10,
@@ -598,7 +598,7 @@
         false,
         "independent_images"
       ],
-      "title": "Krea2 Control Image Encode - 按输出尺寸编码姿态深度图"
+      "title": "Krea2 Control Image Encode - Encode pose depth map at output size"
     },
     {
       "id": 11,
@@ -640,7 +640,7 @@
         "Node name for S&R": "Krea2ControlApply"
       },
       "widgets_values": [],
-      "title": "Krea2 Control Apply - 将姿态深度条件施加到模型"
+      "title": "Krea2 Control Apply - Apply pose depth condition to the model"
     },
     {
       "id": 12,
@@ -748,7 +748,7 @@
         "simple",
         1.0
       ],
-      "title": "KSampler - 八步生成并遵循姿态深度条件"
+      "title": "KSampler - 8-step generation following the pose depth condition"
     },
     {
       "id": 13,
@@ -790,7 +790,7 @@
         "Node name for S&R": "VAEDecode"
       },
       "widgets_values": [],
-      "title": "VAE Decode - 解码Krea2生成结果"
+      "title": "VAE Decode - Decode Krea2 generation result"
     },
     {
       "id": 14,
@@ -835,7 +835,7 @@
       "widgets_values": [
         "images/krea2/pose_gallery/results/P031"
       ],
-      "title": "Save Image - 保存Krea2姿态生图结果"
+      "title": "Save Image - Save Krea2 pose generation result"
     },
     {
       "id": 15,
@@ -880,7 +880,7 @@
       "widgets_values": [
         "images/krea2/pose_gallery/depth/P031"
       ],
-      "title": "Save Image - 保存实际编码的深度控制图"
+      "title": "Save Image - Save the depth control image actually encoded"
     },
     {
       "id": 16,
@@ -925,7 +925,7 @@
       "widgets_values": [
         "images/krea2/pose_gallery/poses/P031"
       ],
-      "title": "Save Image - 保存图库原图"
+      "title": "Save Image - Save gallery original image"
     },
     {
       "id": 17,
@@ -956,9 +956,9 @@
         "Node name for S&R": "MarkdownNote"
       },
       "widgets_values": [
-        "# Krea2 + Pose Gallery 深度控制\n\n选择Pose Gallery姿势原图，经过Depth Anything V2后接入Krea2专用Depth Control LoRA。\n提示词只描述人物与场景，不填写固定动作，用于检查图库姿势的控制效果。\nKrea2 Turbo BF16，896×1184，8步ER-SDE/simple，CFG1，控制强度1。\n保存目录output/images/krea2/pose_gallery/{poses,depth,results}/。\n切换姿势时可修改三个Save Image的文件名前缀方便区分。\n\n已完成2026-10-29本地测试：同一提示词和种子分别测试P031跪姿与P002站姿，均跟随深度图的大体动作。手脚细节和精确关节角度仍有偏差，未验证全部图库姿势。"
+        "# Krea2 + Pose Gallery Depth Control\n\nSelect an original pose image in Pose Gallery. After Depth Anything V2, connect it to the Krea2-specific Depth Control LoRA.\nThe prompt only describes the person and scene and does not specify a fixed action, to check the control effect of the gallery pose.\nKrea2 Turbo BF16, 896×1184, 8 steps ER-SDE/simple, CFG 1, control strength 1.\nSave directory: output/images/krea2/pose_gallery/{poses,depth,results}/.\nWhen switching poses, you can change the filename prefix of the three Save Image nodes to tell them apart.\n\nLocal test completed on 2026-10-29: the same prompt and seed were tested with P031 kneeling pose and P002 standing pose. Both followed the overall motion of the depth map. Hand and foot details and exact joint angles still show deviations. Not all gallery poses have been verified."
       ],
-      "title": "MarkdownNote - 使用方法与本地测试说明"
+      "title": "MarkdownNote - Usage and local test notes"
     }
   ],
   "links": [

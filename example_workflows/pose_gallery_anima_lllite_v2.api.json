@@ -6,7 +6,7 @@
       "language": "en"
     },
     "_meta": {
-      "title": "Pose Gallery 姿势图库 - 浏览选择本地姿势原图"
+      "title": "Pose Gallery - Browse and select a local original pose image"
     }
   },
   "2": {
@@ -21,7 +21,7 @@
       ]
     },
     "_meta": {
-      "title": "Scale Image to Total Pixels - 等比缩放姿势到约一百万像素",
+      "title": "Scale Image to Total Pixels - Scale pose image proportionally to about one megapixel",
       "cnr_id": "comfy-core",
       "ver": "0.43.0"
     }
@@ -35,7 +35,7 @@
       ]
     },
     "_meta": {
-      "title": "Get Image Size - 将姿势尺寸传给潜空间",
+      "title": "Get Image Size - Pass pose image size to the latent",
       "cnr_id": "comfy-core",
       "ver": "0.43.0"
     }
@@ -47,7 +47,7 @@
       "weight_dtype": "default"
     },
     "_meta": {
-      "title": "Load Diffusion Model - 加载Miaomiao Harem Anima 1.1模型",
+      "title": "Load Diffusion Model - Load Miaomiao Harem Anima 1.1 model",
       "cnr_id": "comfy-core",
       "ver": "0.43.0"
     }
@@ -60,7 +60,7 @@
       "device": "default"
     },
     "_meta": {
-      "title": "Load CLIP - 加载Anima专用Qwen3文本编码器",
+      "title": "Load CLIP - Load Anima-specific Qwen3 text encoder",
       "cnr_id": "comfy-core",
       "ver": "0.43.0"
     }
@@ -71,7 +71,7 @@
       "vae_name": "qwen_image_vae.safetensors"
     },
     "_meta": {
-      "title": "Load VAE - 加载Qwen Image配套VAE",
+      "title": "Load VAE - Load the VAE that goes with Qwen Image",
       "cnr_id": "comfy-core",
       "ver": "0.43.0"
     }
@@ -82,7 +82,7 @@
       "name": "anima-lllite-any-test-like-v2.safetensors"
     },
     "_meta": {
-      "title": "Load Model Patch - 加载Anima LLLite v2线稿控制权重",
+      "title": "Load Model Patch - Load Anima LLLite v2 line-art control weights",
       "cnr_id": "comfy-core",
       "ver": "0.43.0"
     }
@@ -107,7 +107,7 @@
       ]
     },
     "_meta": {
-      "title": "Apply Anima LLLite - 按图库线稿控制人体姿态",
+      "title": "Apply Anima LLLite - Control human pose using the gallery line art",
       "cnr_id": "comfy-core",
       "ver": "0.43.0"
     }
@@ -125,7 +125,7 @@
       ]
     },
     "_meta": {
-      "title": "CLIP Text Encode (Prompt) - 描述人物服装场景与画风",
+      "title": "CLIP Text Encode (Prompt) - Describe person, costume, scene and art style",
       "cnr_id": "comfy-core",
       "ver": "0.43.0"
     }
@@ -140,7 +140,7 @@
       ]
     },
     "_meta": {
-      "title": "CLIP Text Encode (Prompt) - 排除素体线稿及畸形",
+      "title": "CLIP Text Encode (Prompt) - Exclude bare-body line art and malformations",
       "cnr_id": "comfy-core",
       "ver": "0.43.0"
     }
@@ -159,7 +159,7 @@
       "batch_size": 1
     },
     "_meta": {
-      "title": "EmptySD3LatentImage - 按控制图尺寸建立十六通道潜空间",
+      "title": "EmptySD3LatentImage - Create 16-channel latent at control image size",
       "cnr_id": "comfy-core",
       "ver": "0.43.0"
     }
@@ -191,7 +191,7 @@
       ]
     },
     "_meta": {
-      "title": "KSampler - 三十步生成受姿势约束的动漫人物",
+      "title": "KSampler - 30 steps to generate an anime character constrained by the pose",
       "cnr_id": "comfy-core",
       "ver": "0.43.0"
     }
@@ -209,7 +209,7 @@
       ]
     },
     "_meta": {
-      "title": "VAE Decode - 解码Anima图像",
+      "title": "VAE Decode - Decode Anima image",
       "cnr_id": "comfy-core",
       "ver": "0.43.0"
     }
@@ -224,7 +224,7 @@
       ]
     },
     "_meta": {
-      "title": "Save Image - 保存人物生成结果及工作流",
+      "title": "Save Image - Save person generation result and workflow",
       "cnr_id": "comfy-core",
       "ver": "0.43.0"
     }
@@ -238,7 +238,7 @@
       ]
     },
     "_meta": {
-      "title": "Show Text - 预览动作关键词",
+      "title": "Show Text - Preview action keywords",
       "aux_id": "wangweihong/comfyui_LLM_party",
       "ver": "3790b26a438bb8e77c1ad24d93870f710cc8ae41"
     }
@@ -254,7 +254,7 @@
       "delimiter": ","
     },
     "_meta": {
-      "title": "Concatenate Text - 拼接人物提示词与动作关键词",
+      "title": "Concatenate Text - Join person prompt and action keywords",
       "cnr_id": "comfy-core",
       "ver": "0.43.0"
     }

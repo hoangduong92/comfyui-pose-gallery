@@ -6,7 +6,7 @@
       "language": "zh"
     },
     "_meta": {
-      "title": "Pose Gallery 姿势图库 - 选择ZIT测试的姿势原图"
+      "title": "Pose Gallery - Select original pose image for the ZIT test"
     }
   },
   "2": {
@@ -20,7 +20,7 @@
       ]
     },
     "_meta": {
-      "title": "Depth Anything V2 - 从姿势线稿估计相对深度"
+      "title": "Depth Anything V2 - Estimate relative depth from pose line art"
     }
   },
   "3": {
@@ -35,7 +35,7 @@
       ]
     },
     "_meta": {
-      "title": "Scale Image to Total Pixels - 等比缩放深度图到一百万像素"
+      "title": "Scale Image to Total Pixels - Scale depth map proportionally to one megapixel"
     }
   },
   "4": {
@@ -47,7 +47,7 @@
       ]
     },
     "_meta": {
-      "title": "Get Image Size - 将深度图尺寸传给潜空间"
+      "title": "Get Image Size - Pass depth map size to the latent"
     }
   },
   "5": {
@@ -57,7 +57,7 @@
       "weight_dtype": "default"
     },
     "_meta": {
-      "title": "Load Diffusion Model - 加载本地Z Image Turbo BF16"
+      "title": "Load Diffusion Model - Load local Z Image Turbo BF16"
     }
   },
   "6": {
@@ -68,7 +68,7 @@
       "device": "default"
     },
     "_meta": {
-      "title": "Load CLIP - 加载本地Qwen3 4B文本编码器"
+      "title": "Load CLIP - Load local Qwen3 4B text encoder"
     }
   },
   "7": {
@@ -77,7 +77,7 @@
       "vae_name": "zimage-turbo/split_files/vae/ae.safetensors"
     },
     "_meta": {
-      "title": "Load VAE - 加载Z Image Turbo配套AE"
+      "title": "Load VAE - Load the AE that goes with Z Image Turbo"
     }
   },
   "8": {
@@ -86,7 +86,7 @@
       "name": "Z-Image-Turbo-Fun-Controlnet-Union-2.1-2602-8steps.safetensors"
     },
     "_meta": {
-      "title": "Load Model Patch - 加载本地Union 2.1 2602八步控制权重"
+      "title": "Load Model Patch - Load local Union 2.1 2602 8-step control weights"
     }
   },
   "9": {
@@ -100,7 +100,7 @@
       ]
     },
     "_meta": {
-      "title": "ModelSamplingAuraFlow - 按issue设置shift3与flow采样"
+      "title": "ModelSamplingAuraFlow - Set shift 3 and flow sampling per the issue"
     }
   },
   "10": {
@@ -127,7 +127,7 @@
       ]
     },
     "_meta": {
-      "title": "Apply Fun ControlNet - 按深度参考控制人物姿态"
+      "title": "Apply Fun ControlNet - Control person pose using the depth reference"
     }
   },
   "11": {
@@ -140,7 +140,7 @@
       ]
     },
     "_meta": {
-      "title": "CLIP Text Encode (Prompt) - 沿用issue原人物服装提示词"
+      "title": "CLIP Text Encode (Prompt) - Reuse the original person and costume prompt from the issue"
     }
   },
   "12": {
@@ -152,7 +152,7 @@
       ]
     },
     "_meta": {
-      "title": "ConditioningZeroOut - 清空Turbo负面条件"
+      "title": "ConditioningZeroOut - Clear Turbo negative conditioning"
     }
   },
   "13": {
@@ -169,7 +169,7 @@
       "batch_size": 1
     },
     "_meta": {
-      "title": "EmptySD3LatentImage - 按深度尺寸创建潜空间"
+      "title": "EmptySD3LatentImage - Create latent at depth map size"
     }
   },
   "14": {
@@ -199,7 +199,7 @@
       ]
     },
     "_meta": {
-      "title": "KSampler - 沿用issue八步CFG1与固定种子"
+      "title": "KSampler - Keep the issue's 8 steps, CFG 1 and fixed seed"
     }
   },
   "15": {
@@ -215,7 +215,7 @@
       ]
     },
     "_meta": {
-      "title": "VAE Decode - 解码ZIT姿势生成结果"
+      "title": "VAE Decode - Decode ZIT pose generation result"
     }
   },
   "16": {
@@ -228,7 +228,7 @@
       ]
     },
     "_meta": {
-      "title": "Save Image - 保存ZIT姿势测试结果"
+      "title": "Save Image - Save ZIT pose test result"
     }
   },
   "19": {
@@ -240,7 +240,7 @@
       ]
     },
     "_meta": {
-      "title": "Preview Image - 预览实际输入的深度条件"
+      "title": "Preview Image - Preview the depth condition actually input"
     }
   },
   "20": {
@@ -253,7 +253,7 @@
       "filename_prefix": "images/z-image-turbo/pose-gallery-issue2/standing/pose"
     },
     "_meta": {
-      "title": "Save Image - 保存测试对应的图库姿势原图"
+      "title": "Save Image - Save the gallery original pose image for this test"
     }
   },
   "21": {
@@ -266,7 +266,7 @@
       "filename_prefix": "images/z-image-turbo/pose-gallery-issue2/standing/depth"
     },
     "_meta": {
-      "title": "Save Image - 保存测试实际输入的深度图"
+      "title": "Save Image - Save the depth map actually input to the test"
     }
   }
 }

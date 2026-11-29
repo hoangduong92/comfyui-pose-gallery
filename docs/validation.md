@@ -1,21 +1,21 @@
-# 本机验证记录
+# Local Validation Record
 
-日期：2026-10-28（Asia/Shanghai）。
+Date: 2026-10-28 (Asia/Shanghai).
 
-- ComfyUI 0.43.0，NVIDIA GeForce RTX 5090 D。
-- Pose Gallery 已注册；完整图库 1,439 张原图、1,439 张缩略图。
-- 浏览器已测试编号搜索、灯箱视角切换、所选图片写回节点和保存工作流后 ID 持久化。
-- Depth Anything V2 Large 生成深度图，尺寸 1056×1408。
-- MOSS SFT BF16，50 步、CFG 3、Euler、sgm_uniform、Shift 5、负向跳过第 22 层。
-- 深度控制 LoRA 强度 1.0、深度强度 0.75，控制范围 0–0.5。
-- 完整 API 执行成功，耗时 90.107 秒；深度图和生成图均包含 prompt/workflow PNG 元数据。
-- 4 项目录边界与缺失文件单元测试通过；前端 JavaScript 语法检查通过。
+- ComfyUI 0.43.0, NVIDIA GeForce RTX 5090 D.
+- Pose Gallery registered. The full gallery has 1,439 original images and 1,439 thumbnails.
+- Browser tests done: ID search, lightbox angle switching, writing the selected image back to the node, and ID persistence after saving the workflow.
+- Depth Anything V2 Large generated the depth map, size 1056×1408.
+- MOSS SFT BF16, 50 steps, CFG 3, Euler, sgm_uniform, Shift 5, negative skips layer 22.
+- Depth control LoRA strength 1.0, depth strength 0.75, control range 0–0.5.
+- The full API run succeeded in 90.107 seconds. Both the depth map and the generated image contain prompt/workflow PNG metadata.
+- 4 unit tests for directory boundaries and missing files passed. The frontend JavaScript syntax check passed.
 
-仓库包含 1,439 张原尺寸 PNG、1,439 张缩略图及对应中文索引。原图界面截图、模型权重及本机运行历史不包含在此源码仓库。
+The repository contains 1,439 original PNGs at full size, 1,439 thumbnails and the matching Chinese index. Screenshots of the original-image UI, model weights and local run history are not included in this source repository.
 
-## 2026-10-29 原图随仓库发布修复
+## 2026-10-29 Original Image Fix for the Repository Release
 
-- 原尺寸 PNG 与缩略图均为 1,439 张，逐文件通过 Pillow 校验；原图 900×1200，缩略图 300×400。
-- 新增整库完整性回归检查，防止再次发布“可浏览但没有原图”的图库。
-- 新增原图缺失的可操作错误信息，以及预览失败、恢复和旧请求错误隔离的前端回归检查。
-- 本轮不进行 GPU 生成，也不重启共享 ComfyUI；图片显示与素材完整性不依赖 GPU。
+- Original PNGs and thumbnails are each 1,439 files. Every file was verified with Pillow. Originals are 900×1200, thumbnails 300×400.
+- A full-library integrity regression check was added, to prevent republishing a gallery that can be browsed but has no original images.
+- Actionable error messages were added for missing original images. Frontend regression checks were added for preview failure, recovery, and isolation of errors from stale requests.
+- This round did not run GPU generation and did not restart the shared ComfyUI. Image display and asset integrity do not depend on the GPU.

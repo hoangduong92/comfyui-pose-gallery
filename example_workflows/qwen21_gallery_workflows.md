@@ -1,49 +1,48 @@
-# Qwen Image 2.1 图库示例
+# Qwen Image 2.1 Gallery Examples
 
-## 工作流与仓库范围
+## Workflows and Repository Scope
 
-| 示例 | 可视化 JSON | API JSON | 内容 |
+| Example | Visual JSON | API JSON | Content |
 | --- | --- | --- | --- |
-| 01 两阶段换脸换装与姿态编辑 | [导入工作流](01_QwenImage2.1_换脸换装与姿态编辑_两阶段.json) | [API](01_QwenImage2.1_换脸换装与姿态编辑_两阶段.api.json) | 先替换人物与服装，再通过PoseStudio编辑姿势 |
+| 01 two-stage face and outfit swap with pose edit | [Import workflow](01_QwenImage2.1_换脸换装与姿态编辑_两阶段.json) | [API](01_QwenImage2.1_换脸换装与姿态编辑_两阶段.api.json) | Replace the person and costume first, then edit the pose with PoseStudio |
 
+01 replaces the old pre-fix example. Source workflow ID: `d4063c2c-fcb7-4a51-acbe-13ca5a7d9a10`. The 02 three-image face and outfit swap workflow is published only in the portrait and costume repositories.
 
-01 替换旧的修复前示例，来源工作流 ID 为 `d4063c2c-fcb7-4a51-acbe-13ca5a7d9a10`。02 三图换脸换装工作流仅发布到portrait和costume仓库。
+## Installation and Use
 
-## 安装与使用
+1. Install [comfyui-pose-gallery](https://github.com/wangweihong/comfyui-pose-gallery), [comfyui-portrait-gallery](https://github.com/wangweihong/comfyui-portrait-gallery) and [comfyui-costume-gallery](https://github.com/wangweihong/comfyui-costume-gallery). 01 needs all three galleries. 02 only needs portrait and costume.
+2. Copy [`assets/h3_bfs_original_teal_character_20261014.png`](assets/h3_bfs_original_teal_character_20261014.png) to `ComfyUI/input/`, or choose your own original person image in Load Image. This PNG is included with this repository.
+3. Import the JSON, and reselect the weights in the loaders using your local paths. Switch the target face in Portrait Gallery and the target costume in Costume Gallery.
+4. When using 01, select the target pose in Pose Gallery and then run. Stage 2 is fixed to image 1 = pose reference and image 2 = stage 1 result. Keep the separate LoRA model branch for stage 2.
+5. Both workflows keep the tested sampling settings: 25 steps, CFG 1, Euler/simple, denoise 1, fixed seed 2026103002, encoder resolution 1024. 01 samples twice; 02 samples once.
 
-1. 安装 [comfyui-pose-gallery](https://github.com/wangweihong/comfyui-pose-gallery)、[comfyui-portrait-gallery](https://github.com/wangweihong/comfyui-portrait-gallery)、[comfyui-costume-gallery](https://github.com/wangweihong/comfyui-costume-gallery)。01 需要这三个图库；02 只需要 portrait 和 costume。
-2. 将 [`assets/h3_bfs_original_teal_character_20261014.png`](assets/h3_bfs_original_teal_character_20261014.png) 复制到 `ComfyUI/input/`，或在 Load Image 中选择自己的原人物图。该 PNG 已随本仓库附带。
-3. 导入 JSON，在加载器中按本机路径重选权重。切换 Portrait Gallery 的目标脸和 Costume Gallery 的目标服装。
-4. 使用 01 时，在 Pose Gallery 选择目标姿势后运行；第二阶段固定为图1姿势参考、图2第一阶段成图。请保留第二阶段独立的LoRA模型分支。
-5. 两份流程都沿用实测采样：25步、CFG1、Euler/simple、denoise 1、固定种子2026103002、编码器resolution 1024。01 分两次采样；02 只采样一次。
+## Reference Image Roles
 
-## 参考图分工
+- 01 stage 1: image 1 is the original person, image 2 is the costume, image 3 is the target portrait. Stage 2: image 1 is the pose gallery line art, image 2 is the stage 1 VAE-decoded image.
+- 02: image 1 is the original person, image 2 is the costume, image 3 is the target portrait. It does not include the MOSS, depth estimation or pose editing stages.
+- The image numbers are determined by the wiring. Do not connect the pose line art and the person photo the wrong way round.
 
-- 01 第一阶段：图1原人物、图2服装、图3目标人像。第二阶段：图1姿势图库线稿、图2第一阶段VAE解码图。
-- 02：图1原人物、图2服装、图3目标人像；不包含MOSS、深度估计或姿势编辑阶段。
-- 输入图的编号由连线决定。请勿把姿势线稿与人物照片接反。
+## Models
 
-## 模型
+All paths are relative to `ComfyUI/models/`. Weights are not distributed with this repository.
 
-路径均相对于 `ComfyUI/models/`；权重不随仓库分发。
-
-| 类型 | 本机路径 |
+| Type | Local path |
 | --- | --- |
 | Qwen Image 2.1 BF16 | `diffusion_models/image2image/qwen_image_2.1_bf16.safetensors` |
 | Qwen3-VL 8B | `text_encoders/text_encoders/qwen3vl_8b_bf16.safetensors` |
 | Qwen Image 2.1 VAE | `vae/vae/qwen_image_2.1_vae_bf16.safetensors` |
-| 仅01第二阶段：PoseStudio QI2.1 v2 | `loras/qwen2.1/动作编辑VNCCS_QI2_PoseStudioV2_3294845.safetensors` |
+| Only 01 stage 2: PoseStudio QI2.1 v2 | `loras/qwen2.1/动作编辑VNCCS_QI2_PoseStudioV2_3294845.safetensors` |
 
-01 的PoseStudio LoRA强度为1，仅接入第二阶段；第一阶段继续使用基础模型。不要使用QIE2511版本的姿态LoRA替代QI2.1版本。
+The PoseStudio LoRA in 01 has strength 1 and is attached only to stage 2. Stage 1 continues to use the base model. Do not use the QIE2511 pose LoRA in place of the QI2.1 version.
 
-## 实测
+## Tests
 
-01 已完整运行成功，姿势 `full_sexy_P003_front` 的背侧转身、回头与扶腰生效；第一阶段结果与修复前成功图的RGB像素完全一致。仅加强提示词的基础模型对照仍保留正面站姿，因此第二阶段加入了姿态适配器。结果尺寸832×1248（第一阶段）和896×1184（第二阶段）。02 沿用来源工作流最近一次成功执行的三图输入和提示词。
+01 ran to completion. The back-facing turn, looking back and hand on the waist for pose `full_sexy_P003_front` took effect. The stage 1 result has RGB pixels exactly identical to the earlier successful image from before the fix. In a base-model control where only the prompt was strengthened, the front-facing standing pose was still kept. That is why the pose adapter was added in stage 2. The output sizes are 832×1248 (stage 1) and 896×1184 (stage 2). 02 keeps the three-image inputs and prompt from the most recent successful run of its source workflow.
 
-![第一阶段换脸换装](../docs/images/qwen21_gallery/stage1.png)
+![Stage 1 face and outfit swap](../docs/images/qwen21_gallery/stage1.png)
 
-![第二阶段姿态编辑](../docs/images/qwen21_gallery/stage2.png)
+![Stage 2 pose edit](../docs/images/qwen21_gallery/stage2.png)
 
-UI重新加载后导出的API输入已与执行版本逐项核对。当前只验证指定参考图、姿势及固定种子；复杂遮挡、手指、背面衣物和其他姿势仍需目视检查。
+After the UI was reloaded, the exported API inputs were checked item by item against the version that was executed. So far only the specified reference images, pose and fixed seed have been verified. Complex occlusion, fingers, back clothing and other poses still need visual inspection.
 
-输出保留原目录：第一阶段/02为 `output/images/qwen/gallery/results/face_swap_*.png`，01第二阶段为 `output/images/qwen/gallery/results/pose_swap_*.png`。原工作流备份和历史示例可从Git历史恢复。
+The outputs keep their original directories. Stage 1 and 02 write to `output/images/qwen/gallery/results/face_swap_*.png`. 01 stage 2 writes to `output/images/qwen/gallery/results/pose_swap_*.png`. The original workflow backups and historical examples can be recovered from Git history.

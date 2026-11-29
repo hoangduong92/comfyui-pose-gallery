@@ -5,7 +5,7 @@
     {
       "id": 1,
       "type": "PoseGallery",
-      "title": "Pose Gallery 姿势图库 - 浏览并选择人体姿势原图",
+      "title": "Pose Gallery - Browse and select original human pose image",
       "pos": [
         30,
         60
@@ -57,7 +57,7 @@
     {
       "id": 2,
       "type": "DepthAnythingV2Preprocessor",
-      "title": "Depth Anything V2 - Relative - 将姿势原图估计为近白远黑深度图",
+      "title": "Depth Anything V2 - Relative - Estimate pose image as a depth map (near = white, far = black)",
       "pos": [
         450,
         60
@@ -96,7 +96,7 @@
     {
       "id": 3,
       "type": "ImageScale",
-      "title": "Upscale Image - 深度图等比放大至1056乘1408",
+      "title": "Upscale Image - Proportionally upscale depth map to 1056×1408",
       "pos": [
         450,
         290
@@ -138,7 +138,7 @@
     {
       "id": 4,
       "type": "SaveImage",
-      "title": "Save Image - 保存深度图及工作流",
+      "title": "Save Image - Save depth map and workflow",
       "pos": [
         450,
         540
@@ -174,7 +174,7 @@
     {
       "id": 5,
       "type": "UNETLoader",
-      "title": "Load Diffusion Model - 加载MOSS常规SFT模型",
+      "title": "Load Diffusion Model - Load MOSS standard SFT model",
       "pos": [
         900,
         60
@@ -207,7 +207,7 @@
     {
       "id": 6,
       "type": "LoraLoaderModelOnly",
-      "title": "Load LoRA - 加载MOSS深度控制适配器",
+      "title": "Load LoRA - Load MOSS depth control adapter",
       "pos": [
         900,
         230
@@ -246,7 +246,7 @@
     {
       "id": 7,
       "type": "CLIPLoader",
-      "title": "Load CLIP - 加载Qwen文本编码器",
+      "title": "Load CLIP - Load Qwen text encoder",
       "pos": [
         900,
         430
@@ -281,7 +281,7 @@
     {
       "id": 8,
       "type": "VAELoader",
-      "title": "Load VAE - 加载FLUX2图像编解码器",
+      "title": "Load VAE - Load FLUX2 image encoder/decoder",
       "pos": [
         900,
         650
@@ -314,7 +314,7 @@
     {
       "id": 9,
       "type": "CLIPTextEncode",
-      "title": "CLIP Text Encode (Prompt) - 描述人物服装和环境",
+      "title": "CLIP Text Encode (Prompt) - Describe person, costume and environment",
       "pos": [
         1320,
         60
@@ -352,7 +352,7 @@
     {
       "id": 10,
       "type": "CLIPTextEncode",
-      "title": "CLIP Text Encode (Prompt) - 抑制畸形及素体质感",
+      "title": "CLIP Text Encode (Prompt) - Suppress malformations and bare-body texture",
       "pos": [
         1320,
         390
@@ -390,7 +390,7 @@
     {
       "id": 11,
       "type": "MOSSImageControl",
-      "title": "MOSS-Image Color/Depth Control - 用前半程深度控制约束人体姿态",
+      "title": "MOSS-Image Color/Depth Control - Constrain human pose with depth control in the first half of the steps",
       "pos": [
         1780,
         60
@@ -452,7 +452,7 @@
     {
       "id": 12,
       "type": "ModelSamplingAuraFlow",
-      "title": "ModelSamplingAuraFlow - 设置MOSS时间步偏移5",
+      "title": "ModelSamplingAuraFlow - Set MOSS timestep shift to 5",
       "pos": [
         1780,
         390
@@ -491,7 +491,7 @@
     {
       "id": 13,
       "type": "SkipLayerGuidanceDiTSimple",
-      "title": "SkipLayerGuidanceDiTSimple - 负向分支跳过第22层",
+      "title": "SkipLayerGuidanceDiTSimple - Skip layer 22 in the negative branch",
       "pos": [
         1780,
         570
@@ -532,7 +532,7 @@
     {
       "id": 14,
       "type": "EmptyFlux2LatentImage",
-      "title": "Empty Flux 2 Latent - 创建与深度图一致的潜空间",
+      "title": "Empty Flux 2 Latent - Create latent matching the depth map",
       "pos": [
         1780,
         800
@@ -566,7 +566,7 @@
     {
       "id": 15,
       "type": "KSampler",
-      "title": "KSampler - MOSS SFT常规50步深度引导生图",
+      "title": "KSampler - MOSS SFT standard 50-step depth-guided generation",
       "pos": [
         2200,
         60
@@ -625,7 +625,7 @@
     {
       "id": 16,
       "type": "VAEDecode",
-      "title": "VAE Decode - 解码生成图像",
+      "title": "VAE Decode - Decode generated image",
       "pos": [
         2200,
         580
@@ -666,7 +666,7 @@
     {
       "id": 17,
       "type": "SaveImage",
-      "title": "Save Image - 保存最终人物图及完整工作流",
+      "title": "Save Image - Save final person image and full workflow",
       "pos": [
         2600,
         60
@@ -702,7 +702,7 @@
     {
       "id": 18,
       "type": "Note",
-      "title": "Note - 姿势深度控制使用说明",
+      "title": "Note - Pose depth control usage notes",
       "pos": [
         30,
         650
@@ -716,7 +716,7 @@
       "mode": 0,
       "properties": {},
       "widgets_values": [
-        "姿势图库 → Depth Anything V2 Large → MOSS SFT 50 步\n点击图库节点的浏览按钮，点卡片、选角度，再点击“使用此姿势”。\n切换姿势后可编辑正向提示词的动作描述，避免文字与姿势冲突。\n原图900×1200；深度和结果1056×1408。更改尺寸时同步修改深度缩放与潜空间。\n常规SFT：50步 / CFG3 / Euler / sgm_uniform / Shift5 / uncond skip22。\n控制LoRA1.0；深度0.75；start0，end0.5，降低素体质感。\n文件写入ComfyUI output/images/moss/pose/{depth,result}。\n本项目images/moss/pose中保留测试副本。"
+        "Pose Gallery → Depth Anything V2 Large → MOSS SFT 50 steps\nClick the browse button on the gallery node, click a card, choose the angle, then click 'Use This Pose'.\nAfter switching poses, you can edit the action description in the positive prompt to avoid conflicts between the text and the pose.\nOriginal image 900×1200; depth and result 1056×1408. When changing the size, update the depth scaling and the latent together.\nStandard SFT: 50 steps / CFG 3 / Euler / sgm_uniform / Shift 5 / uncond skip 22.\nControl LoRA 1.0; depth 0.75; start 0, end 0.5, to reduce bare-body texture.\nFiles are written to ComfyUI output/images/moss/pose/{depth,result}.\nA test copy is kept in images/moss/pose in this project."
       ]
     }
   ],

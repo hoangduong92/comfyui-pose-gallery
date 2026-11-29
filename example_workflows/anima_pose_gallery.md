@@ -1,56 +1,56 @@
-# Anima + Pose Gallery · 动作关键词联动
+# Anima + Pose Gallery · Action Keyword Linking
 
-导入 [`pose_gallery_anima_lllite_v2.json`](pose_gallery_anima_lllite_v2.json)，服务端使用对应 [`.api.json`](pose_gallery_anima_lllite_v2.api.json)。
+Import [`pose_gallery_anima_lllite_v2.json`](pose_gallery_anima_lllite_v2.json). For the server, use the matching [`.api.json`](pose_gallery_anima_lllite_v2.api.json).
 
-2026-11-02 已替换为本地工作流 `7e7b00cd-133b-4b2f-8212-1ee3d87338ea` 的已保存版本，保留原模型、提示词、连线、布局、采样参数和旁路状态。工作流包含 19 个可视化节点，API 版本包含 16 个参与执行的节点。
+On 2026-11-02 this was replaced with the saved version of local workflow `7e7b00cd-133b-4b2f-8212-1ee3d87338ea`. The original model, prompts, wiring, layout, sampling parameters and bypass states are kept. The workflow contains 19 visual nodes. The API version contains the 16 nodes that take part in execution.
 
-## 操作与模型
+## Operation and Models
 
-1. 准备下表权重，更新到包含原生 `ModelPatchLoader` 与 `AnimaLLLiteApply` 的 ComfyUI。
-2. 在 Pose Gallery 浏览、筛选姿势，选择视角后点击「使用此姿势 → ComfyUI」。确认节点显示原图。
-3. 保持 Pose Gallery 的 `language=en`。第 6 个 `action` 输出经过 `Show Text` 预览，再由 `Concatenate Text` 追加到正向提示词。
-4. 在 `Concatenate Text` 的 `string_a` 中编辑人物、服装、场景和画风。保存版本保留了用户原提示词中的固定动作片段 `Deep kneeling backbend,Holding both heels`；切换姿势时可删除这个片段，避免与自动追加的动作冲突。
-5. 点击运行。图库线稿直接作为 LLLite 条件，缩放后尺寸自动传给16通道潜空间。本次为896×1184，无需 Depth Anything。
+1. Prepare the weights in the table below, and update to a ComfyUI version that includes the native `ModelPatchLoader` and `AnimaLLLiteApply`.
+2. Browse and filter poses in Pose Gallery. Select an angle, then click "Use This Pose → ComfyUI". Check that the node shows the original image.
+3. Keep `language=en` in Pose Gallery. The sixth output, `action`, is previewed through `Show Text`, then appended to the positive prompt by `Concatenate Text`.
+4. Edit the person, costume, scene and art style in `string_a` of `Concatenate Text`. The saved version keeps the fixed action fragment `Deep kneeling backbend,Holding both heels` from the user's original prompt. When switching poses, you can delete this fragment to avoid conflicting with the automatically appended action.
+5. Click Run. The gallery line art is used directly as the LLLite condition. After scaling, the size is passed automatically to the 16-channel latent. This test used 896×1184, and Depth Anything is not needed.
 
-| 权重 | 相对于 ComfyUI/models 的示例路径 |
+| Weight | Example path relative to ComfyUI/models |
 | --- | --- |
 | Miaomiao Harem Anima 1.1 | `diffusion_models/anima/miaomiaoHarem_anima11.safetensors` |
 | Qwen3 0.6B base | `text_encoders/qwen_3_06b_base.safetensors` |
 | Qwen Image VAE | `vae/qwen_image_vae.safetensors` |
 | Anima LLLite any-test-like v2 | `model_patches/anima-lllite-any-test-like-v2.safetensors` |
 
-需要安装 `comfyui_LLM_party` 提供的 `show_text_party`（Show Text）节点；`StringConcatenate`（Concatenate Text）为 ComfyUI 原生节点。请使用包含 `action` 输出的本插件版本。
+You need the `show_text_party` (Show Text) node provided by `comfyui_LLM_party`. `StringConcatenate` (Concatenate Text) is a native ComfyUI node. Use a version of this plugin that includes the `action` output.
 
-[Anima 基础模型资料](https://huggingface.co/circlestone-labs/Anima) · [LLLite 作者与许可](https://huggingface.co/kohya-ss/Anima-LLLite) · [Comfy-Org 权重](https://huggingface.co/Comfy-Org/Anima-LLLite/blob/main/model_patches/anima-lllite-any-test-like-v2.safetensors)。权重不随本仓库分发；请按本机目录重选模型。
+[Anima base model information](https://huggingface.co/circlestone-labs/Anima) · [LLLite author and license](https://huggingface.co/kohya-ss/Anima-LLLite) · [Comfy-Org weights](https://huggingface.co/Comfy-Org/Anima-LLLite/blob/main/model_patches/anima-lllite-any-test-like-v2.safetensors). The weights are not distributed with this repository. Reselect the models using your local folders.
 
-30步、CFG4、ER-SDE/simple、种子20261030；控制强度1，范围0–0.9，约1MP等比缩放。这是文字加线稿生图，未加入保持同一角色身份的参考图链路。
+30 steps, CFG 4, ER-SDE/simple, seed 20261030. Control strength 1, range 0–0.9, with proportional scaling to about 1 MP. This is text plus line-art image generation. No reference image chain is included to keep the same character identity.
 
-默认输出：`output/images/anima/pose_gallery/results/`（人物）。`Random Pose Gallery` 和控制图 `Save Image` 节点保持来源工作流的旁路状态；随机节点仅作备选，未接入当前生成链路。如需保存实际控制图，请启用对应 `Save Image`，保存目录为 `output/images/anima/pose_gallery/poses/`。
+Default output: `output/images/anima/pose_gallery/results/` (the person). The `Random Pose Gallery` and control-image `Save Image` nodes keep the bypass state of the source workflow. The random node is only an alternative and is not connected to the current generation chain. To save the actual control image, enable the corresponding `Save Image`. Its save directory is `output/images/anima/pose_gallery/poses/`.
 
-## 历史实测与边界（旧 Anima Base v1 均衡工作流）
+## Historical Test and Limits (old Anima Base v1 balanced workflow)
 
-以下截图、8 组结果和验证 JSON 来自替换前的 Anima Base v1 工作流（控制强度 0.75、范围 0–0.85），不代表新版 Miaomiao Harem 参数的批量测试结果。新版 API 的有效输入及连线已与来源工作流最近一次成功执行记录逐项核对一致。
+The screenshots, 8 sets of results and validation JSON below come from the Anima Base v1 workflow used before the replacement (control strength 0.75, range 0–0.85). They do not represent batch test results for the new Miaomiao Harem parameters. The valid inputs and wiring of the new API were checked item by item against the most recent successful execution record of the source workflow, and they match.
 
-2026-10-30，在此前站姿与跪姿测试基础上新增8组。相同提示词、种子、采样参数及控制强度，仅切换姿势ID；8个任务均完成，模型已加载时平均9.4秒/张。主要身体轮廓有跟随，但执行成功不代表成图无瑕疵：
+On 2026-10-30, 8 sets were added to the earlier standing and kneeling tests. The prompt, seed, sampling parameters and control strength were the same; only the pose ID was switched. All 8 tasks completed, averaging 9.4 seconds per image with the model loaded. The main body outlines were followed, but successful execution does not mean the images are flawless:
 
-- 单膝跪、俯卧：肩部关节圆圈被转成服装开口或圆形装饰。
-- 蹲姿：头部上仰，与参考头部角度存在偏移。
-- 服装款式、配饰和脸部可随姿势变化；手指需要人工检查。
-- 每组仅测试一个固定种子，未验证多人、所有视角及完整图库的成功率。
+- Single-knee kneeling and prone: the shoulder joint circles were turned into costume openings or round decorations.
+- Crouching: the head tilts up and deviates from the reference head angle.
+- Costume style, accessories and face can change with the pose. Fingers need manual checking.
+- Each set tested only one fixed seed. Success rates for multiple people, all angles and the full gallery were not verified.
 
-![Anima工作流](../docs/images/anima/workflow.png)
+![Anima workflow](../docs/images/anima/workflow.png)
 
-![八组姿势对照](../docs/images/anima/comparison.png)
+![Eight-pose comparison](../docs/images/anima/comparison.png)
 
-| 姿势原图 | 生成结果 | 目视评价 |
+| Pose original | Generated result | Visual assessment |
 | --- | --- | --- |
-| ![站立・双臂上举伸展](../library/img/full_single_P019_side.png) | ![Anima结果](../docs/images/anima/full_single_P019_side_result.png) | `full_single_P019_side` · 9.333秒。侧面朝向、躯干弧度和举臂轮廓跟随。重叠的手臂与手指细节仍需人工检查。 |
-| ![站立・单腿后抬](../library/img/full_single_P024_front.png) | ![Anima结果](../docs/images/anima/full_single_P024_front_result.png) | `full_single_P024_front` · 9.334秒。单腿后抬、支撑腿和触头动作跟随；此工作流不保证固定人物身份或服装款式一致。 |
-| ![后仰坐・单膝立起](../library/img/full_single_P001_front.png) | ![Anima结果](../docs/images/anima/full_single_P001_front_result.png) | `full_single_P001_front` · 9.369秒。后仰坐、单膝抬起与撑地手位置跟随；裤腿被生成为较短或卷起的款式。 |
-| ![侧坐・双腿斜向右侧](../library/img/full_single_P045_diag.png) | ![Anima结果](../docs/images/anima/full_single_P045_diag_result.png) | `full_single_P045_diag` · 9.302秒。斜侧坐、双腿折叠方向和撑地手跟随；新增了参考提示词未要求的肩带与项链。 |
-| ![单膝跪・手扶膝](../library/img/full_single_P033_front.png) | ![Anima结果](../docs/images/anima/full_single_P033_front_result.png) | `full_single_P033_front` · 9.365秒。单膝跪、双手扶膝轮廓跟随；肩部关节圆圈被转译为露肩开口，属于控制线残留导致的服装偏差。 |
-| ![俯卧・抬腿](../library/img/full_single_P051_front.png) | ![Anima结果](../docs/images/anima/full_single_P051_front_result.png) | `full_single_P051_front` · 9.546秒。俯卧、肘撑与双腿上抬轮廓跟随；肩部关节圆圈被转译为圆形装饰，不宜直接作为无瑕疵成图。 |
-| ![蹲姿・手扶膝](../library/img/full_single_P061_side.png) | ![Anima结果](../docs/images/anima/full_single_P061_side_result.png) | `full_single_P061_side` · 9.397秒。侧面蹲姿及手扶膝跟随；头部明显上仰，与参考图头部角度存在偏移。 |
-| ![扭身・站姿展臂](../library/img/full_single_P077_front.png) | ![Anima结果](../docs/images/anima/full_single_P077_front_result.png) | `full_single_P077_front` · 9.521秒。扭身、双臂展开与双腿位置总体跟随；手指和躯干转动幅度仍需人工检查。 |
+| ![Standing, both arms raised and stretched](../library/img/full_single_P019_side.png) | ![Anima result](../docs/images/anima/full_single_P019_side_result.png) | `full_single_P019_side` · 9.333 seconds. Side-facing direction, torso curve and raised-arm outline are followed. Overlapping arms and finger details still need manual checking. |
+| ![Standing, single leg raised back](../library/img/full_single_P024_front.png) | ![Anima result](../docs/images/anima/full_single_P024_front_result.png) | `full_single_P024_front` · 9.334 seconds. The single raised leg, supporting leg and hand-to-head action are followed. This workflow does not guarantee a fixed character identity or costume style. |
+| ![Reclined sit, one knee raised](../library/img/full_single_P001_front.png) | ![Anima result](../docs/images/anima/full_single_P001_front_result.png) | `full_single_P001_front` · 9.369 seconds. The reclined sit, raised knee and supporting hand position are followed. The trouser legs were generated as shorter or rolled-up styles. |
+| ![Side sit, legs angled to the right](../library/img/full_single_P045_diag.png) | ![Anima result](../docs/images/anima/full_single_P045_diag_result.png) | `full_single_P045_diag` · 9.302 seconds. The diagonal side sit, leg-folding direction and supporting hand are followed. Shoulder straps and a necklace were added that the reference prompt did not ask for. |
+| ![Single-knee kneel, hand on knee](../library/img/full_single_P033_front.png) | ![Anima result](../docs/images/anima/full_single_P033_front_result.png) | `full_single_P033_front` · 9.365 seconds. The single-knee kneel and two hands on the knee outline are followed. The shoulder joint circle was rendered as an off-shoulder opening, a costume deviation caused by leftover control lines. |
+| ![Prone, legs raised](../library/img/full_single_P051_front.png) | ![Anima result](../docs/images/anima/full_single_P051_front_result.png) | `full_single_P051_front` · 9.546 seconds. The prone pose, elbow support and raised-legs outline are followed. The shoulder joint circle was rendered as a round decoration, so this should not be used directly as a flawless image. |
+| ![Squat, hand on knee](../library/img/full_single_P061_side.png) | ![Anima result](../docs/images/anima/full_single_P061_side_result.png) | `full_single_P061_side` · 9.397 seconds. The side squat and hand on knee are followed. The head tilts clearly upward and deviates from the reference head angle. |
+| ![Twist, standing with arms spread](../library/img/full_single_P077_front.png) | ![Anima result](../docs/images/anima/full_single_P077_front_result.png) | `full_single_P077_front` · 9.521 seconds. The torso twist, spread arms and overall leg positions are followed. The extent of the finger and torso rotation still needs manual checking. |
 
-[测试参数与任务ID](pose_gallery_anima_validation.json)。对照图使用真实本地生成结果；图库图片权利说明见仓库 NOTICE.md。
+[Test parameters and task IDs](pose_gallery_anima_validation.json). The comparison images use real local generation results. For image rights notes, see the repository NOTICE.md.

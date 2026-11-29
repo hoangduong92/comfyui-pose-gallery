@@ -54,7 +54,7 @@
           "links": []
         }
       ],
-      "title": "Pose Gallery 姿势图库 - 选择ZIT测试的姿势原图",
+      "title": "Pose Gallery - Select original pose image for the ZIT test",
       "properties": {
         "Node name for S&R": "PoseGallery",
         "ue_properties": {
@@ -117,7 +117,7 @@
         "ckpt_name": "depth_anything_v2_vitl.pth",
         "resolution": 512
       },
-      "title": "Depth Anything V2 - 从姿势线稿估计相对深度"
+      "title": "Depth Anything V2 - Estimate relative depth from pose line art"
     },
     {
       "id": 3,
@@ -165,7 +165,7 @@
         "megapixels": 1,
         "resolution_steps": 32
       },
-      "title": "Scale Image to Total Pixels - 等比缩放深度图到一百万像素"
+      "title": "Scale Image to Total Pixels - Scale depth map proportionally to one megapixel"
     },
     {
       "id": 4,
@@ -212,7 +212,7 @@
       "properties": {
         "Node name for S&R": "GetImageSize"
       },
-      "title": "Get Image Size - 将深度图尺寸传给潜空间"
+      "title": "Get Image Size - Pass depth map size to the latent"
     },
     {
       "id": 5,
@@ -249,7 +249,7 @@
         "unet_name": "text2image/z_image_turbo/z_image_turbo_bf16.safetensors",
         "weight_dtype": "default"
       },
-      "title": "Load Diffusion Model - 加载本地Z Image Turbo BF16"
+      "title": "Load Diffusion Model - Load local Z Image Turbo BF16"
     },
     {
       "id": 6,
@@ -288,7 +288,7 @@
         "type": "lumina2",
         "device": "default"
       },
-      "title": "Load CLIP - 加载本地Qwen3 4B文本编码器"
+      "title": "Load CLIP - Load local Qwen3 4B text encoder"
     },
     {
       "id": 7,
@@ -324,7 +324,7 @@
       "widgets_values_named": {
         "vae_name": "zimage-turbo/split_files/vae/ae.safetensors"
       },
-      "title": "Load VAE - 加载Z Image Turbo配套AE"
+      "title": "Load VAE - Load the AE that goes with Z Image Turbo"
     },
     {
       "id": 8,
@@ -359,7 +359,7 @@
       "widgets_values_named": {
         "name": "Z-Image-Turbo-Fun-Controlnet-Union-2.1-2602-8steps.safetensors"
       },
-      "title": "Load Model Patch - 加载本地Union 2.1 2602八步控制权重"
+      "title": "Load Model Patch - Load local Union 2.1 2602 8-step control weights"
     },
     {
       "id": 9,
@@ -402,7 +402,7 @@
         "shift": 3,
         "sampling": "flow"
       },
-      "title": "ModelSamplingAuraFlow - 按issue设置shift3与flow采样"
+      "title": "ModelSamplingAuraFlow - Set shift 3 and flow sampling per the issue"
     },
     {
       "id": 10,
@@ -462,7 +462,7 @@
           ]
         }
       ],
-      "title": "Apply Fun ControlNet - 按深度参考控制人物姿态",
+      "title": "Apply Fun ControlNet - Control person pose using the depth reference",
       "properties": {
         "Node name for S&R": "ZImageFunControlnet"
       },
@@ -517,7 +517,7 @@
       "widgets_values_named": {
         "text": "best quality,masterpiece,realistic,absurdres,realistic,Highly detailed,simple background,(Denim_jacket:1.4),(High-waisted_shorts:1.3),(Sneakers:1.2),"
       },
-      "title": "CLIP Text Encode (Prompt) - 沿用issue原人物服装提示词"
+      "title": "CLIP Text Encode (Prompt) - Reuse the original person and costume prompt from the issue"
     },
     {
       "id": 12,
@@ -552,7 +552,7 @@
       "properties": {
         "Node name for S&R": "ConditioningZeroOut"
       },
-      "title": "ConditioningZeroOut - 清空Turbo负面条件"
+      "title": "ConditioningZeroOut - Clear Turbo negative conditioning"
     },
     {
       "id": 13,
@@ -616,7 +616,7 @@
         "height": 1024,
         "batch_size": 1
       },
-      "title": "EmptySD3LatentImage - 按深度尺寸创建潜空间"
+      "title": "EmptySD3LatentImage - Create latent at depth map size"
     },
     {
       "id": 14,
@@ -684,7 +684,7 @@
         "scheduler": "simple",
         "denoise": 1
       },
-      "title": "KSampler - 沿用issue八步CFG1与固定种子"
+      "title": "KSampler - Keep the issue's 8 steps, CFG 1 and fixed seed"
     },
     {
       "id": 15,
@@ -724,7 +724,7 @@
       "properties": {
         "Node name for S&R": "VAEDecode"
       },
-      "title": "VAE Decode - 解码ZIT姿势生成结果"
+      "title": "VAE Decode - Decode ZIT pose generation result"
     },
     {
       "id": 16,
@@ -763,7 +763,7 @@
       "widgets_values_named": {
         "filename_prefix": "images/z-image-turbo/pose-gallery-issue2/standing/result"
       },
-      "title": "Save Image - 保存ZIT姿势测试结果"
+      "title": "Save Image - Save ZIT pose test result"
     },
     {
       "id": 18,
@@ -783,14 +783,14 @@
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "# Issue 2 · Z Image Turbo姿态测试\n\n原链路：Pose Gallery → Depth Anything V2 Large（512）→ 1MP等比深度 → ZImageFunControlnet → ZIT八步生图。\n采样保持issue原参数：res_multistep/simple，8步，CFG1，seed20261102，shift3。控制强度0.8，范围0至1；提示词保持原文。\n\n本机未安装issue中的Union v1，替换为已存在的Union 2.1 2602 8steps；主模型、Qwen3 4B及AE仅映射到本机注册路径。这不是同权重版本的严格复现。\n测试输出另存到images/z-image-turbo/pose-gallery-issue2/，不修改既有工作流。\n\n实测结果：举手与单腿后抬轮廓有跟随，但脸部空白、画面呈扁平人偶感，不能作为合格人物成图。\n本文件是测试工作流，执行成功不代表完全匹配姿势。"
+        "# Issue 2 · Z Image Turbo Pose Test\n\nOriginal chain: Pose Gallery → Depth Anything V2 Large (512) → 1MP proportional depth → ZImageFunControlnet → ZIT 8-step generation.\nSampling keeps the issue's original parameters: res_multistep/simple, 8 steps, CFG 1, seed 20261102, shift 3. Control strength 0.8, range 0 to 1. Prompt kept as written.\n\nThe Union v1 from the issue is not installed locally, so it was replaced with the existing Union 2.1 2602 8steps. The main model, Qwen3 4B and AE are only mapped to locally registered paths. This is not a strict reproduction of the same weight version.\nTest output is saved separately to images/z-image-turbo/pose-gallery-issue2/, and existing workflows are not modified.\n\nTest result: raised-hand and single-leg-raised-back outlines are followed, but the face is blank and the image looks flat and doll-like, so it is not an acceptable person image.\nThis file is a test workflow. A successful run does not mean the pose is fully matched."
       ],
       "widgets_values_named": {
         "text": "# Issue 2 · Z Image Turbo姿态测试\n\n原链路：Pose Gallery → Depth Anything V2 Large（512）→ 1MP等比深度 → ZImageFunControlnet → ZIT八步生图。\n采样保持issue原参数：res_multistep/simple，8步，CFG1，seed20261102，shift3。控制强度0.8，范围0至1；提示词保持原文。\n\n本机未安装issue中的Union v1，替换为已存在的Union 2.1 2602 8steps；主模型、Qwen3 4B及AE仅映射到本机注册路径。这不是同权重版本的严格复现。\n测试输出另存到images/z-image-turbo/pose-gallery-issue2/，不修改既有工作流。\n\n实测结果：举手与单腿后抬轮廓有跟随，但脸部空白、画面呈扁平人偶感，不能作为合格人物成图。\n本文件是测试工作流，执行成功不代表完全匹配姿势。"
       },
       "color": "#432",
       "bgcolor": "#653",
-      "title": "MarkdownNote - issue2原参数与本机权重版本说明"
+      "title": "MarkdownNote - Issue 2 original parameters and local weight version notes"
     },
     {
       "id": 19,
@@ -823,7 +823,7 @@
       "properties": {
         "Node name for S&R": "PreviewImage"
       },
-      "title": "Preview Image - 预览实际输入的深度条件"
+      "title": "Preview Image - Preview the depth condition actually input"
     },
     {
       "id": 20,
@@ -853,7 +853,7 @@
           "links": []
         }
       ],
-      "title": "Save Image - 保存测试对应的图库姿势原图",
+      "title": "Save Image - Save the gallery original pose image for this test",
       "properties": {
         "Node name for S&R": "SaveImage"
       },
@@ -889,7 +889,7 @@
           "links": []
         }
       ],
-      "title": "Save Image - 保存测试实际输入的深度图",
+      "title": "Save Image - Save the depth map actually input to the test",
       "properties": {
         "Node name for S&R": "SaveImage"
       },

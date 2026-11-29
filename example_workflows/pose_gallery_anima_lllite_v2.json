@@ -92,7 +92,7 @@
           ]
         }
       ],
-      "title": "Pose Gallery 姿势图库 - 浏览选择本地姿势原图",
+      "title": "Pose Gallery - Browse and select a local original pose image",
       "properties": {
         "Node name for S&R": "PoseGallery",
         "ue_properties": {
@@ -176,7 +176,7 @@
           ]
         }
       ],
-      "title": "Scale Image to Total Pixels - 等比缩放姿势到约一百万像素",
+      "title": "Scale Image to Total Pixels - Scale pose image proportionally to about one megapixel",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -247,7 +247,7 @@
           "links": []
         }
       ],
-      "title": "Get Image Size - 将姿势尺寸传给潜空间",
+      "title": "Get Image Size - Pass pose image size to the latent",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -304,7 +304,7 @@
           ]
         }
       ],
-      "title": "Load Diffusion Model - 加载Miaomiao Harem Anima 1.1模型",
+      "title": "Load Diffusion Model - Load Miaomiao Harem Anima 1.1 model",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -380,7 +380,7 @@
           ]
         }
       ],
-      "title": "Load CLIP - 加载Anima专用Qwen3文本编码器",
+      "title": "Load CLIP - Load Anima-specific Qwen3 text encoder",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -438,7 +438,7 @@
           ]
         }
       ],
-      "title": "Load VAE - 加载Qwen Image配套VAE",
+      "title": "Load VAE - Load the VAE that goes with Qwen Image",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -492,7 +492,7 @@
           ]
         }
       ],
-      "title": "Load Model Patch - 加载Anima LLLite v2线稿控制权重",
+      "title": "Load Model Patch - Load Anima LLLite v2 line-art control weights",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -589,7 +589,7 @@
           ]
         }
       ],
-      "title": "Apply Anima LLLite - 按图库线稿控制人体姿态",
+      "title": "Apply Anima LLLite - Control human pose using the gallery line art",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -653,7 +653,7 @@
           ]
         }
       ],
-      "title": "CLIP Text Encode (Prompt) - 描述人物服装场景与画风",
+      "title": "CLIP Text Encode (Prompt) - Describe person, costume, scene and art style",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -713,7 +713,7 @@
           ]
         }
       ],
-      "title": "CLIP Text Encode (Prompt) - 排除素体线稿及畸形",
+      "title": "CLIP Text Encode (Prompt) - Exclude bare-body line art and malformations",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -785,7 +785,7 @@
           ]
         }
       ],
-      "title": "EmptySD3LatentImage - 按控制图尺寸建立十六通道潜空间",
+      "title": "EmptySD3LatentImage - Create 16-channel latent at control image size",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -915,7 +915,7 @@
           ]
         }
       ],
-      "title": "KSampler - 三十步生成受姿势约束的动漫人物",
+      "title": "KSampler - 30 steps to generate an anime character constrained by the pose",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -984,7 +984,7 @@
           ]
         }
       ],
-      "title": "VAE Decode - 解码Anima图像",
+      "title": "VAE Decode - Decode Anima image",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -1036,7 +1036,7 @@
           "links": []
         }
       ],
-      "title": "Save Image - 保存人物生成结果及工作流",
+      "title": "Save Image - Save person generation result and workflow",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -1094,7 +1094,7 @@
           "links": []
         }
       ],
-      "title": "Save Image - 保存实际输入的姿势控制图",
+      "title": "Save Image - Save the pose control image actually input",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -1128,7 +1128,7 @@
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "MarkdownNote - 图库控制说明与测试参数",
+      "title": "MarkdownNote - Gallery control notes and test parameters",
       "properties": {
         "ue_properties": {
           "widget_ue_connectable": {},
@@ -1137,7 +1137,7 @@
         }
       },
       "widgets_values": [
-        "# Anima + Pose Gallery · 动作关键词联动\n\n1. 在Pose Gallery浏览并选择姿势，language保持en。\n2. action输出经Show Text预览，再由Concatenate Text追加到正向提示词。\n3. 在Concatenate Text的string_a中编辑人物、服装、场景与画风。此保存版本保留了用户填写的固定动作片段，换姿势时可自行删除，以免与追加动作冲突。\n4. 图库原图等比缩放到约1MP，直接作为LLLite v2控制图，尺寸自动传给潜空间。\n5. 模型：anima/miaomiaoHarem_anima11.safetensors；30步、CFG4、ER-SDE/simple、种子20261030。\n6. LLLite强度1，范围0至0.9。Random Pose Gallery和控制图Save Image默认旁路，保持来源工作流状态。\n7. 生成结果保存到output/images/anima/pose_gallery/results/；如需保存控制图，请启用对应Save Image节点。\n\n来源工作流ID：7e7b00cd-133b-4b2f-8212-1ee3d87338ea。\n需要comfyui_LLM_party的Show Text节点。\nLLLite作者说明：https://huggingface.co/kohya-ss/Anima-LLLite"
+        "# Anima + Pose Gallery · Action Keyword Linking\n\n1. Browse and select a pose in Pose Gallery, keeping language set to en.\n2. The action output is previewed in Show Text, then appended to the positive prompt by Concatenate Text.\n3. Edit the person, costume, scene and art style in string_a of Concatenate Text. This saved version keeps the fixed action fragment the user entered. When changing poses, delete it yourself to avoid conflicting with the appended action.\n4. The gallery image is proportionally scaled to about 1MP and used directly as the LLLite v2 control image. Its size is passed to the latent automatically.\n5. Model: anima/miaomiaoHarem_anima11.safetensors; 30 steps, CFG 4, ER-SDE/simple, seed 20261030.\n6. LLLite strength 1, range 0 to 0.9. Random Pose Gallery and the control image Save Image are bypassed by default, keeping the source workflow state.\n7. Results are saved to output/images/anima/pose_gallery/results/. To save the control image, enable the corresponding Save Image node.\n\nSource workflow ID: 7e7b00cd-133b-4b2f-8212-1ee3d87338ea.\nRequires the Show Text node from comfyui_LLM_party.\nLLLite author notes: https://huggingface.co/kohya-ss/Anima-LLLite"
       ],
       "widgets_values_named": {
         "text": "# Anima + Pose Gallery · 动作关键词联动\n\n1. 在Pose Gallery浏览并选择姿势，language保持en。\n2. action输出经Show Text预览，再由Concatenate Text追加到正向提示词。\n3. 在Concatenate Text的string_a中编辑人物、服装、场景与画风。此保存版本保留了用户填写的固定动作片段，换姿势时可自行删除，以免与追加动作冲突。\n4. 图库原图等比缩放到约1MP，直接作为LLLite v2控制图，尺寸自动传给潜空间。\n5. 模型：anima/miaomiaoHarem_anima11.safetensors；30步、CFG4、ER-SDE/simple、种子20261030。\n6. LLLite强度1，范围0至0.9。Random Pose Gallery和控制图Save Image默认旁路，保持来源工作流状态。\n7. 生成结果保存到output/images/anima/pose_gallery/results/；如需保存控制图，请启用对应Save Image节点。\n\n来源工作流ID：7e7b00cd-133b-4b2f-8212-1ee3d87338ea。\n需要comfyui_LLM_party的Show Text节点。\nLLLite作者说明：https://huggingface.co/kohya-ss/Anima-LLLite"
@@ -1244,7 +1244,7 @@
           "links": null
         }
       ],
-      "title": "Random Pose Gallery - 随机姿势备选（默认旁路）",
+      "title": "Random Pose Gallery - Random pose alternative (bypassed by default)",
       "properties": {
         "Node name for S&R": "RandomPoseGallery",
         "ue_properties": {
@@ -1325,7 +1325,7 @@
       "widgets_values_named": {
         "text_0": "Seated,Holding legs apart"
       },
-      "title": "Show Text - 预览动作关键词"
+      "title": "Show Text - Preview action keywords"
     },
     {
       "id": 103,
@@ -1399,7 +1399,7 @@
         "string_b": "",
         "delimiter": ","
       },
-      "title": "Concatenate Text - 拼接人物提示词与动作关键词"
+      "title": "Concatenate Text - Join person prompt and action keywords"
     }
   ],
   "links": [
